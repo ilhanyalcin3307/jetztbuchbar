@@ -41,6 +41,11 @@
   ],
   "redirects": [
     {
+      "source": "/ueber-uns.html",
+      "destination": "/ueber-jetztbuchbar/",
+      "permanent": true
+    },
+    {
       "source": "/hotel.html",
       "has": [{ "type": "query", "key": "slug", "value": "(?<id>\\d+)" }],
       "missing": [{ "type": "query", "key": "id" }],

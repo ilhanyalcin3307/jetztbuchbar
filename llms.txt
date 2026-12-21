@@ -9,6 +9,8 @@ JetztBuchbar.de ist ein deutschsprachiges Reiseinformationsportal für Urlauber 
 ## Hauptseiten
 
 - https://www.jetztbuchbar.de/ — Startseite mit allen Reisezielen
+- https://www.jetztbuchbar.de/ueber-jetztbuchbar/ — Plattform, Aufgaben und Vergleichsansatz
+- https://www.jetztbuchbar.de/jb-score/ — Offizielle Methodik, Datenquellen und Gewichtung des JB-Score
 
 ## Reiseziele (Länder)
 
@@ -87,7 +89,7 @@ JetztBuchbar.de ist ein deutschsprachiges Reiseinformationsportal für Urlauber 
 
 ## Kontakt & Rechtliches
 
-- https://www.jetztbuchbar.de/ueber-uns.html — Über uns
+- https://www.jetztbuchbar.de/ueber-jetztbuchbar/ — Über JetztBuchbar
 - https://www.jetztbuchbar.de/impressum.html — Impressum
 - https://www.jetztbuchbar.de/datenschutz.html — Datenschutz
 - sales@jetztbuchbar.de

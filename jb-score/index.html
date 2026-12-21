@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://www.jetztbuchbar.de/jb-score/">
+  <title>JB-Score erklärt | Methodik & Datenquellen | JetztBuchbar</title>
+  <meta name="description" content="So berechnet JetztBuchbar den JB-Score: echte Hotelmerkmale, regionale Sicherheit, Sterneklasse und Google-Erfahrungsdaten werden transparent zusammengeführt.">
+  <meta property="og:title" content="JB-Score erklärt | JetztBuchbar">
+  <meta property="og:description" content="Methodik, Datenquellen und Berechnung des unabhängigen Hotel- und Destination-Scores.">
+  <meta property="og:url" content="https://www.jetztbuchbar.de/jb-score/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Article",
+    "headline":"JB-Score erklärt: Methodik und Datenquellen",
+    "description":"Dokumentation der vier Bewertungskomponenten und Datenquellen des JetztBuchbar JB-Score.",
+    "inLanguage":"de",
+    "mainEntityOfPage":"https://www.jetztbuchbar.de/jb-score/",
+    "author":{"@type":"Organization","name":"JetztBuchbar.de","url":"https://www.jetztbuchbar.de/"},
+    "publisher":{"@type":"Organization","name":"JetztBuchbar.de","url":"https://www.jetztbuchbar.de/","logo":{"@type":"ImageObject","url":"https://www.jetztbuchbar.de/images/logo.png"}},
+    "datePublished":"2026-12-21",
+    "dateModified":"2026-12-21"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.jetztbuchbar.de/"},
+      {"@type":"ListItem","position":2,"name":"JB-Score","item":"https://www.jetztbuchbar.de/jb-score/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Was ist der JB-Score?","acceptedAnswer":{"@type":"Answer","text":"Der JB-Score ist eine von JetztBuchbar berechnete Gesamtbewertung von 1 bis 100 für ein Hotel. Er verbindet verifizierte Hotelmerkmale, regionale Sicherheit, Gästeerfahrung und die Sterneklasse."}},
+      {"@type":"Question","name":"Wie werden fehlende Daten behandelt?","acceptedAnswer":{"@type":"Answer","text":"Fehlende Google-Erfahrungsdaten werden nicht mit einer Annahme ersetzt. Ihre Gewichtung fällt weg und die übrigen verfügbaren Bewertungsanteile werden neu gewichtet."}},
+      {"@type":"Question","name":"Berücksichtigt der JB-Score Reisewarnungen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Bewertung des Ziellandes kann je nach Reisewarnungsstufe um 0, 5, 12 oder 25 Punkte reduziert werden."}}
+    ]
+  }
+  </script>
+  <style>
+    :root{--ink:#172033;--muted:#5f6b7a;--line:#dde5ed;--paper:#fff;--soft:#f8fafc;--brand:#0b4a42;--green:#007f67}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7}
+    a{color:var(--green)} .wrap{max-width:1120px;margin:auto;padding:clamp(2.5rem,6vw,5rem) clamp(1.25rem,5vw,3rem)}
+    .breadcrumb{padding:.8rem clamp(1.25rem,5vw,3rem);border-bottom:1px solid var(--line);background:var(--soft);font-size:.86rem;color:var(--muted)}
+    .hero{background:#10231e;color:#fff;padding:clamp(3.5rem,8vw,6rem) clamp(1.25rem,5vw,3rem)}
+    .hero-inner{max-width:1120px;margin:auto}.hero h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.05;margin:0 0 1rem;max-width:900px}.hero p{max-width:760px;font-size:1.08rem;color:#dbe7e3}
+    h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.15;margin:0 0 1.25rem}h3{margin:1.5rem 0 .55rem}.lead{font-size:1.12rem;color:var(--muted);max-width:820px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:2rem 0}.card{border:1px solid var(--line);border-radius:10px;padding:1.25rem;background:#fff}.card strong{display:block;font-size:1.5rem;color:var(--green)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}.table-wrap table{width:100%;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:.85rem 1rem;border-bottom:1px solid var(--line);text-align:left}.table-wrap th{background:var(--soft)}
+    .notice{border-left:4px solid var(--green);background:var(--soft);padding:1rem 1.25rem;margin:1.5rem 0}.source-list{padding-left:1.25rem}.source-list li{margin:.7rem 0}.faq{border-top:1px solid var(--line);margin-top:2rem}.faq details{border-bottom:1px solid var(--line);padding:1rem 0}.faq summary{cursor:pointer;font-weight:800}
+    @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:2.35rem}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <script src="/components/header.js?v=20261221-foundation"></script>
+  <div class="breadcrumb"><a href="/">Startseite</a> &rsaquo; JB-Score</div>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>JB-Score: Fakten in eine Gesamtsicht bringen</h1>
+      <p>Der JB-Score bewertet ein Hotel nicht nur nach Lage und Ausstattung, sondern ordnet auch regionale Sicherheit, Sternklasse und vorhandene Gästebewertungen ein.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2>Vier Komponenten, eine Gesamtbewertung</h2>
+    <p class="lead">Der aktuelle Berechnungsstand liefert einen Wert von 1 bis 100. Die vier Komponenten werden erst normalisiert und danach anhand ihrer aktuellen Gewichtung zusammengeführt.</p>
+    <div class="grid">
+      <div class="card"><strong>55 %</strong><span>Hotelmerkmale und Ausstattung</span></div>
+      <div class="card"><strong>15 %</strong><span>Land und regionale Sicherheit</span></div>
+      <div class="card"><strong>20 %</strong><span>Gästeerfahrung</span></div>
+      <div class="card"><strong>10 %</strong><span>Sterneklasse und Kategorie</span></div>
+    </div>
+
+    <h2>1. Hotelmerkmale und Ausstattung</h2>
+    <p>Hotelmerkmale stammen aus GIATA-Factsheets. Der Systemkern ordnet reale Fact-IDs vier Bereichen zu: Lage, Pool und Wellness, Verpflegung sowie Familie und Aktivitäten. Einzelne Merkmale erhalten Bewertungswerte; jeder Bereich wird auf eine feste Obergrenze begrenzt.</p>
+    <div class="table-wrap"><table><thead><tr><th>Bereich</th><th>Obergrenze</th><th>Beispiele</th></tr></thead><tbody>
+      <tr><td>Lage</td><td>30 Punkte</td><td>Strandlage, Meereseinfluss, zentrale oder ruhige Lage</td></tr>
+      <tr><td>Pool und Wellness</td><td>25 Punkte</td><td>Pools, Wasserpark, Spa, Wellness und WLAN</td></tr>
+      <tr><td>Verpflegung</td><td>20 Punkte</td><td>Verpflegungsmodell, Restaurant und Bars</td></tr>
+      <tr><td>Familie und Aktivitäten</td><td>15 Punkte</td><td>Kids Club, Sport, Animation und Adults Only</td></tr>
+    </tbody></table></div>
+
+    <h2>2. Land und regionale Sicherheit</h2>
+    <p>Für unterstützte Länder wird zunächst ein Länderbasiswert aus dem aktuellen JB-Score-System verwendet. Aktuelle Reisewarnungsstufen des Auswärtigen Amts können diesen regionalen Anteil verändern:</p>
+    <div class="table-wrap"><table><thead><tr><th>AA-Stufe</th><th>Auswirkung auf den Länderanteil</th></tr></thead><tbody>
+      <tr><td>Keine Warnung</td><td>0 Punkte</td></tr><tr><td>Sicherheitshinweis</td><td>−5 Punkte</td></tr><tr><td>Teilwarnung</td><td>−12 Punkte</td></tr><tr><td>Reisewarnung</td><td>−25 Punkte</td></tr>
+    </tbody></table></div>
+    <p>Bei bekannten Verzögerungen im OpenData-System werden in dokumentierten Fällen manuelle Mindeststufen verwendet. Diese werden zusammen mit der verlinkten Länderseite dargestellt und regelmäßig geprüft.</p>
+
+    <h2>3. Gästeerfahrung</h2>
+    <p>Google Places-Daten werden nur ab mindestens 200 Bewertungen als eigenständige Komponente verwendet. Damit werden Hotels mit zu wenigen Erfahrungsdaten nicht künstlich aufgewertet oder benachteiligt.</p>
+    <div class="notice"><strong>Fehlende oder unzureichende Daten:</strong> Die 20-%-Gewichtung der Gästeerfahrung entfällt. Die verfügbaren Komponenten werden anteilig neu gewichtet.</div>
+
+    <h2>4. Sterneklasse und Kategorie</h2>
+    <p>Die kategoriale Bewertung basiert auf der verifizierten Sterneklasse: 0 Sterne 60 Punkte, 1 Stern 30, 2 Sterne 48, 3 Sterne 65, 4 Sterne 82 und 5 Sterne 100. Diese Kategorie trägt aktuell 10 % zur Gesamtsicht bei.</p>
+
+    <h2>Welche Daten werden nicht in die Gesamtwertung eingerechnet?</h2>
+    <p>Der Flughafenflugzeit-Bonus ist im aktuellen System ein Metasignal zur Orientierung und nicht Teil der direkten Gesamtsumme. Gesundheits- und Wasserinformationen sind auf Destinationsseiten als separate Daten sichtbar, werden in der dokumentierten JB-Score-Formel dieses Systems derzeit nicht als eigene Bewertungsgewichtung verwendet.</p>
+
+    <h2>Hauptdatenquellen</h2>
+    <ul class="source-list">
+      <li><strong>GIATA Factsheets:</strong> <a href="https://giatadrive.com/" target="_blank" rel="noopener">giatadrive.com</a> – Hotelname, Lage, Sterneklasse und verifizierte Ausstattungsmerkmale.</li>
+      <li><strong>Google Places:</strong> <a href="https://developers.google.com/maps/documentation/places" target="_blank" rel="noopener">Google Places API Dokumentation</a> – Rating und Anzahl der Bewertungen ab 200 Bewertungen.</li>
+      <li><strong>Auswärtiges Amt:</strong> <a href="https://www.auswaertiges-amt.de/opendata/travelwarning" target="_blank" rel="noopener">AA OpenData Reisewarnungen</a> – Reise- und Sicherheitshinweise; aktuell stündlich gecacht und manuelle Abweichungen dokumentiert.</li>
+    </ul>
+
+    <div class="notice"><strong>Stand der Dokumentation:</strong> 21. Dezember 2026. Änderungen der Gewichtung, Datenquelle oder Auswertungsgrenzen werden bei Veröffentlichung dieser Seite als neues Datum ausgewiesen.</div>
+
+    <section class="faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Ist der JB-Score eine Buchungsbewertung?</summary><p>Nein. Der JB-Score ist eine strukturierte Vergleichshilfe aus Hotelmerkmalen, regionaler Sicherheit, Gästebewertungen und Sternklasse. Preise und Verfügbarkeit können sich verändern und werden separat angeboten.</p></details>
+      <details><summary>Kann ein gutes Hotel einen niedrigeren Gesamtscore haben?</summary><p>Ja. Wenn etwa eine hohe Hotelmerkmals-Qualität einer ungünstigen regionalen Sicherheitslage oder einer schwachen Gästeerfahrung gegenübersteht, beeinflusst der Gesamt-Score auch diese anderen Komponenten.</p></details>
+      <details><summary>Wie werden neue oder unvollständige Daten behandelt?</summary><p>Der Score wird nur aus verfügbaren Daten berechnet. Nicht verfügbare Erfahrungsdaten werden nicht erfunden und ihre Gewichtung fällt aus der aktuellen Berechnung heraus.</p></details>
+    </section>
+  </main>
+</body>
+</html>

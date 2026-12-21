@@ -96,7 +96,7 @@
     var themeLink = document.createElement('link');
     themeLink.id = 'jb-global-light-theme';
     themeLink.rel = 'stylesheet';
-    themeLink.href = '/components/global-light-theme.css?v=20261221-headerfix';
+    themeLink.href = '/components/global-light-theme.css?v=20261221-foundation';
     document.head.appendChild(themeLink);
   }
 
@@ -182,7 +182,8 @@
 
     '</div>' + /* .mega-menu */
     '</div>' + /* .nav-dropdown */
-    '<a href="/ueber-uns.html" class="nav-icon-link" aria-label="\u00dcber uns" title="\u00dcber uns"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>' +
+    '<a href="/jb-score/" class="nav-icon-link" aria-label="JB-Score" title="JB-Score"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 15V9M12 15V6M16 15v-4"/></svg></a>' +
+    '<a href="/ueber-jetztbuchbar/" class="nav-icon-link" aria-label="Über JetztBuchbar" title="Über JetztBuchbar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>' +
     '<a href="/kontakt.html" class="nav-icon-link" aria-label="Kontakt" title="Kontakt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>' +
     '<div class="lang-dropdown"><button aria-haspopup="true" aria-expanded="false" aria-label="Sprache w\u00e4hlen" title="Sprache"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span></button><div class="lang-menu" role="menu"><a href="#" class="active" role="menuitem">\u2714\ufe0f\u00a0Deutsch</a><a href="#" role="menuitem" class="disabled">\u00a0\u00a0\u00a0English</a></div></div>' +
     '<span class="nav-icon-link" aria-label="Anmelden (demnächst)" title="Anmelden (demnächst)" style="cursor:default;opacity:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>' +
@@ -246,7 +247,8 @@
     '<a href="/frankreich/">Frankreich</a>' +
     '</div>' +
     '<div class="mobile-nav-section"><h4>Seiten</h4>' +
-    '<a href="/ueber-uns.html">\u00dcber uns</a>' +
+    '<a href="/jb-score/">JB-Score</a>' +
+    '<a href="/ueber-jetztbuchbar/">\u00dcber JetztBuchbar</a>' +
     '<a href="/kontakt.html">Kontakt</a>' +
     '<a href="https://www.instagram.com/jbscore.jetztbuchbar/" target="_blank" rel="noopener">Instagram</a>' +
     '<a href="https://www.linkedin.com/company/jetztbuchbar-de" target="_blank" rel="noopener">LinkedIn</a>' +

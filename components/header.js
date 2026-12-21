@@ -71,7 +71,7 @@
       '.hero{background:#10231e!important;background-image:linear-gradient(135deg,#10231e,#17372f)!important;color:#FFFFFF!important}' +
       '.hero h1,.hero h2,.hero p,.hero-sub,.hero-sub-claim,.hero-text p{color:#FFFFFF!important}' +
       '.hero h1 span,.hero-sub-claim{color:#7CF0CF!important}' +
-      '.section,.container,.container-narrow,.destinations,.rb-section,.vg-dash,.vg-wrap{padding-top:clamp(2rem,4vw,3rem)!important;padding-bottom:clamp(2rem,4vw,3rem)!important}' +
+      '.section,.destinations,.rb-section,.vg-dash,.vg-wrap{padding-top:clamp(2rem,4vw,3rem)!important;padding-bottom:clamp(2rem,4vw,3rem)!important}' +
       '.section-alt,.breadcrumb,.hd-wrapper,.hd-seo-fallback,.faq-list,.dest-grid,.poi-grid,.tips-grid{background:#F8FAFC!important}' +
       '.card,.stat-card,.intro-highlight,.wiki-intro,.tip-card,.faq-item,.poi-card,.dest-card,.story-card,.rb-card,.season-table,.table-wrap,.sidebar-card,.hd-sidebar-card,.hd-sb-offer,.vg-card,.vg-stat,.vg-row,.vg-compare-card,.topic-card,.article-card,.offer-card,.price-card,.comparison-card,.filter-bar,.map-wrapper,.cta-box{background:#FFFFFF!important;border-color:#DDE5ED!important;box-shadow:0 8px 24px rgba(23,32,51,.08)!important;color:#172033!important}' +
       '.stat-label,.stat-sub,.stat-value,.tip-text,.faq-a,.faq-q,.intro-text,.wiki-intro,.poi-desc,.poi-dist,.poi-name,.story-count,.destinations-sub,.breadcrumb,.breadcrumb span,.section-sub,.text-muted,.hd-location,.hd-sb-location,.hd-sb-hint,.hd-room-amenity-label{color:#5f6b7a!important}' +

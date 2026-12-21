@@ -17,9 +17,35 @@ body {
 }
 
 header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 300 !important;
   height: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  padding: 0 clamp(1rem, 4vw, 2.75rem) !important;
   background: rgba(255, 255, 255, 0.96) !important;
-  border-bottom-color: #DDE5ED !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid #DDE5ED !important;
+}
+
+header > div:first-child,
+header nav,
+header .nav-desktop {
+  display: flex !important;
+  align-items: center !important;
+}
+
+header nav {
+  flex-shrink: 0 !important;
+}
+
+header .nav-desktop {
+  justify-content: flex-end !important;
+  gap: 1.25rem !important;
 }
 
 .logo-slogan {

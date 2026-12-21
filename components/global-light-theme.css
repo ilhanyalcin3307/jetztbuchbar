@@ -17,8 +17,26 @@ body {
 }
 
 header {
+  height: 64px !important;
   background: rgba(255, 255, 255, 0.96) !important;
   border-bottom-color: #DDE5ED !important;
+}
+
+.logo-slogan {
+  color: #64748B !important;
+}
+
+.nav-desktop {
+  gap: 1.25rem !important;
+}
+
+nav,
+.nav-desktop {
+  align-items: center !important;
+}
+
+.mobile-nav {
+  inset: 64px 0 0 0 !important;
 }
 
 .hero {
@@ -161,6 +179,42 @@ textarea::placeholder {
   color: #6B7280 !important;
 }
 
+.hs-bar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 10px 30px rgba(23, 32, 51, 0.10) !important;
+}
+
+.hs-autocomplete,
+.hc-autocomplete {
+  background: #FFFFFF !important;
+  border-color: #DDE5ED !important;
+  box-shadow: 0 12px 32px rgba(23, 32, 51, 0.16) !important;
+}
+
+.hs-ac-item,
+.hc-ac-item {
+  border-bottom-color: #E9EFF5 !important;
+  color: #172033 !important;
+}
+
+.hs-ac-item:hover,
+.hs-ac-item.active,
+.hc-ac-item:hover,
+.hc-ac-item.active {
+  background: #F1F5F9 !important;
+}
+
+.hs-ac-name,
+.hc-ac-name {
+  color: #172033 !important;
+}
+
+.hs-ac-loc,
+.hc-ac-loc {
+  color: #5F6B7A !important;
+}
+
 .accordion,
 .faq-item.open .faq-a {
   background: #FFFFFF !important;
@@ -192,6 +246,84 @@ textarea::placeholder {
   background: #FFFFFF !important;
   border-color: #CBD5E1 !important;
   color: #445066 !important;
+}
+
+/* Otel detay sayfasi */
+body:has(.hd-wrapper),
+body:has(.hd-seo-fallback) {
+  background: #FFFFFF !important;
+  color: #172033 !important;
+}
+
+.hd-seo-fallback-card,
+.hd-hotel-header,
+.hd-section,
+.hd-room-card,
+.hd-room-amenity-chip,
+.hd-sidebar-card,
+.hd-sb-offer,
+.hd-mobile-cta {
+  background: #FFFFFF !important;
+  border-color: #DDE5ED !important;
+  box-shadow: 0 8px 24px rgba(23, 32, 51, 0.08) !important;
+  color: #172033 !important;
+}
+
+.hd-hotel-header,
+.hd-section,
+.hd-room-card,
+.hd-sidebar-card,
+.hd-seo-fallback-card {
+  background-image: none !important;
+}
+
+.hd-name,
+.hd-sb-name,
+.hd-section-title,
+.hd-desc-section h3,
+.hd-room-name,
+.hd-seo-fallback h2,
+.hd-fac-cat-title,
+.hd-sb-bar-label,
+.hd-sb-bar-val {
+  color: #172033 !important;
+}
+
+.hd-room-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #DDE5ED !important;
+}
+
+.hd-location,
+.hd-back,
+.hd-desc-section p,
+.hd-room-tag,
+.hd-room-amenity-chip,
+.hd-room-amenity-label,
+.hd-sb-location,
+.hd-sb-hint,
+.hd-seo-fallback,
+.hd-seo-fallback p,
+.hd-seo-fallback li {
+  color: #5F6B7A !important;
+}
+
+.hd-fac-badge,
+.hd-room-tag.hd-room-feature,
+.hd-sb-offer--fallback,
+.hd-sb-offer--secondary {
+  background: #F8FAFC !important;
+  border-color: #DDE5ED !important;
+  color: #445066 !important;
+}
+
+.hd-sb-bar-track {
+  background: #E8EEF4 !important;
+}
+
+.hd-sb-divider {
+  border-top-color: #DDE5ED !important;
 }
 
 footer {

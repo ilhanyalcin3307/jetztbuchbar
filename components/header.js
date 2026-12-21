@@ -96,7 +96,7 @@
     var themeLink = document.createElement('link');
     themeLink.id = 'jb-global-light-theme';
     themeLink.rel = 'stylesheet';
-    themeLink.href = '/components/global-light-theme.css?v=20261221-foundation';
+    themeLink.href = '/components/global-light-theme.css?v=20261221-foundation2';
     document.head.appendChild(themeLink);
   }
 

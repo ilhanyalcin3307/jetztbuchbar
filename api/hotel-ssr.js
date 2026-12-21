@@ -291,7 +291,7 @@ module.exports = async function handler(req, res) {
 
   let html;
   try {
-    html = fs.readFileSync(path.join(process.cwd(), 'hotel.html'), 'utf8');
+    html = fs.readFileSync(path.join(process.cwd(), 'hotel-template.html'), 'utf8');
   } catch (_) {
     res.status(404).send('Hotel page template not found');
     return;

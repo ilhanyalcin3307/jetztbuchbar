@@ -514,6 +514,26 @@ function mapProperty(d) {
   const affiliateOffers = buildAffiliateOffers(gid);
   const affiliateOffer = affiliateOffers[0] || null;
 
+  const address = d.address || d.location?.address || d.contact?.address || {};
+  const postalCode = String(address.postalCode || address.postal_code || d.postalCode || d.zipCode || '').trim();
+  const streetAddress = String(address.streetAddress || address.street || address.addressLine1 || d.streetAddress || d.addressLine1 || '').trim();
+
+  const candidateLinks = [];
+  [d.sameAs, d.websites, d.urls, d.socialProfiles, d.socialLinks].forEach(function (value) {
+    if (Array.isArray(value)) candidateLinks.push(...value);
+  });
+  [d.website, d.websiteUrl, d.officialWebsite, d.homepage, d.url].forEach(function (value) {
+    if (value) candidateLinks.push(value);
+  });
+  const sameAs = candidateLinks.map(function (value) {
+    if (typeof value === 'object' && value) return value.url || value.href || value.value || '';
+    return value;
+  }).filter(function (value) {
+    return /^https?:\/\//i.test(String(value || '').trim());
+  }).filter(function (value, index, values) {
+    return values.indexOf(value) === index;
+  });
+
   return {
     giataId: gid,
     name,
@@ -531,7 +551,11 @@ function mapProperty(d) {
     affiliateOffer,
     affiliateOffers,
     googleRating,
-    googleReviews
+    googleReviews,
+    postalCode,
+    streetAddress,
+    sameAs,
+    website: sameAs[0] || ''
   };
 }
 

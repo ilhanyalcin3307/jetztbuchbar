@@ -1,0 +1,226 @@
+:root {
+  --bg: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-alt: #F8FAFC;
+  --text: #172033;
+  --text-soft: #445066;
+  --text-muted: #5F6B7A;
+  --border: #DDE5ED;
+  --border-soft: #CBD5E1;
+}
+
+html,
+body {
+  background: #FFFFFF !important;
+  color: #172033 !important;
+}
+
+header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom-color: #DDE5ED !important;
+}
+
+.hero {
+  background: #10231E !important;
+  background-image: linear-gradient(135deg, #10231E, #17372F) !important;
+  color: #FFFFFF !important;
+}
+
+.hero h1,
+.hero h2,
+.hero p,
+.hero-sub,
+.hero-sub-claim,
+.hero-text p {
+  color: #FFFFFF !important;
+}
+
+.hero h1 span,
+.hero-sub-claim {
+  color: #7CF0CF !important;
+}
+
+.section,
+.container,
+.container-narrow,
+.destinations,
+.rb-section,
+.vg-dash,
+.vg-wrap {
+  padding-top: clamp(2rem, 4vw, 3rem) !important;
+  padding-bottom: clamp(2rem, 4vw, 3rem) !important;
+}
+
+.section-alt,
+.breadcrumb,
+.hd-wrapper,
+.hd-seo-fallback,
+.faq-list,
+.dest-grid,
+.poi-grid,
+.tips-grid {
+  background: #F8FAFC !important;
+}
+
+.card,
+.stat-card,
+.intro-highlight,
+.wiki-intro,
+.tip-card,
+.faq-item,
+.poi-card,
+.dest-card,
+.rb-card,
+.season-table,
+.table-wrap,
+.sidebar-card,
+.hd-sidebar-card,
+.hd-sb-offer,
+.vg-card,
+.vg-stat,
+.vg-row,
+.vg-compare-card,
+.topic-card,
+.article-card,
+.offer-card,
+.price-card,
+.comparison-card,
+.filter-bar,
+.map-wrapper,
+.cta-box {
+  background: #FFFFFF !important;
+  border-color: #DDE5ED !important;
+  box-shadow: 0 8px 24px rgba(23, 32, 51, 0.08) !important;
+  color: #172033 !important;
+}
+
+.stat-label,
+.stat-sub,
+.tip-text,
+.faq-a,
+.intro-text,
+.wiki-intro,
+.poi-desc,
+.poi-dist,
+.destinations-sub,
+.breadcrumb,
+.breadcrumb span,
+.section-sub,
+.hd-location,
+.hd-sb-location,
+.hd-sb-hint,
+.hd-room-amenity-label {
+  color: #5F6B7A !important;
+}
+
+.stat-value,
+.tip-text,
+.faq-q,
+.poi-name,
+.destinations h2,
+.section-title,
+.hd-name,
+.hd-sb-name,
+h1, h2, h3, p {
+  color: #172033 !important;
+}
+
+.season-table th {
+  background: #EDF2F7 !important;
+  color: #445066 !important;
+  border-color: #DDE5ED !important;
+}
+
+.season-table td {
+  color: #445066 !important;
+  border-color: #DDE5ED !important;
+}
+
+.season-table .best-month td {
+  background: #EDF7F4 !important;
+  color: #172033 !important;
+}
+
+input,
+textarea,
+select,
+.filter-bar,
+.search-box,
+.hs-bar,
+#hc-search-input {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #172033 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6B7280 !important;
+}
+
+.accordion,
+.faq-item.open .faq-a {
+  background: #FFFFFF !important;
+}
+
+.faq-a {
+  border-top-color: #DDE5ED !important;
+}
+
+.btn-primary,
+.hs-btn-search,
+.hc-btn-book,
+.hc-btn-request,
+.hd-anfragen-btn,
+.vg-cta {
+  background: #0B4A42 !important;
+  border-color: #0B4A42 !important;
+  color: #FFFFFF !important;
+}
+
+.btn-secondary,
+.dest-tag,
+.poi-tag,
+.poi-link,
+.story-btn,
+.hc-btn-details,
+.hd-share-btn,
+.hd-compare-btn {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #445066 !important;
+}
+
+footer {
+  background: #F8FAFC !important;
+  border-top-color: #DDE5ED !important;
+  color: #445066 !important;
+}
+
+.footer-left span,
+.footer-left a,
+.footer-social a {
+  color: #5F6B7A !important;
+}
+
+@media (max-width: 720px) {
+  .section,
+  .section-alt,
+  .destinations,
+  .rb-section,
+  .vg-dash {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .card,
+  .stat-card,
+  .tip-card,
+  .faq-item,
+  .poi-card {
+    border-radius: 10px !important;
+  }
+}

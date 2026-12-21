@@ -241,7 +241,7 @@
 <body>
 
   <!-- HEADER -->
-  <script src="/components/header.js"></script>
+  <script src="/components/header.js?v=20261221"></script>
 
   <!-- HERO -->
   <section class="vg-hero">
@@ -545,7 +545,7 @@
       +'<div class="vg-score-wrap">'+scoreCircleSVG(score)+'</div>'
       +renderBreakdown(h)
       +'<div class="vg-cta">'
-      +'<a class="vg-btn vg-btn-details" href="/hotel.html?id='+esc(h.giataId)+'&slug='+toSlug(h.name)+'">Mehr Details</a>'
+        +'<a class="vg-btn vg-btn-details" href="/hotel.html?id='+esc(h.giataId)+'">Mehr Details</a>'
       +'<button class="vg-btn vg-btn-anfragen" data-anfragen="'+esc(h.name||'')+'">Anfragen</button>'
       +'</div>';
   }

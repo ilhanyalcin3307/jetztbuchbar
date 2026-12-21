@@ -17,6 +17,7 @@
   <meta property="og:url" id="page-og-url" content="https://www.jetztbuchbar.de/hotel.html" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80" />
   <meta property="og:type" content="website" />
+  <script src="/components/schema-org.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +29,23 @@
         var params = new URLSearchParams(window.location.search);
         var slug = (params.get('slug') || '').trim();
         var hid = (params.get('id') || '').trim();
+        var idPattern = /^\d+$/;
+
+        // Reject malformed ID query variants early.
+        if (hid && !idPattern.test(hid)) {
+          window.location.replace('/');
+          return;
+        }
+
+        // Legacy slug form should only be used when it carries a numeric GIATA ID.
+        if (!hid && slug) {
+          if (idPattern.test(slug)) {
+            window.location.replace(window.location.pathname + '?id=' + encodeURIComponent(slug));
+          } else {
+            window.location.replace('/');
+          }
+          return;
+        }
 
         // Keep a single canonical query shape for crawlers.
         if (hid && slug) {
@@ -775,7 +793,7 @@
 </head>
 <body>
 
-<script src="/components/header.js"></script>
+<script src="/components/header.js?v=20261221"></script>
 
   <div id="hd-loading">⏳ Lade Hotel…</div>
   <script>
@@ -1487,14 +1505,19 @@
         function getTravelWindowLabel(validFrom, validTo) {
           var from = parseOfferDate(validFrom);
           var to = parseOfferDate(validTo);
-          if (from && to) return formatDateDE(from) + ' - ' + formatDateDE(to);
-          if (from) return formatDateDE(from);
-          if (to) return formatDateDE(to);
-          return 'Reisezeitraum wird im Buchungsschritt ausgewaehlt';
+          var today = new Date(); today.setHours(0, 0, 0, 0);
+          var todayTimestamp = today.getTime();
+          var fromTimestamp = from ? new Date(from.y, from.m - 1, from.d).getTime() : null;
+          var toTimestamp = to ? new Date(to.y, to.m - 1, to.d).getTime() : null;
+          if (to && toTimestamp < todayTimestamp) return 'Aktuelle Termine prüfen';
+          if (from && to && fromTimestamp >= todayTimestamp) return formatDateDE(from) + ' - ' + formatDateDE(to);
+          if (to && toTimestamp >= todayTimestamp) return 'Aktuelle Termine prüfen';
+          if (from && fromTimestamp >= todayTimestamp) return formatDateDE(from);
+          return 'Reisezeitraum im Partnerangebot wählbar';
         }
 
         var offers = Array.isArray(h.affiliateOffers) ? h.affiliateOffers.filter(function(item) {
-          return item && item.deeplink && item.price;
+          return item && item.deeplink && displayPriceValue(item) != null;
         }) : [];
         if (!offers.length && h.affiliateOffer && h.affiliateOffer.deeplink && h.affiliateOffer.price) {
           offers = [h.affiliateOffer];
@@ -1618,8 +1641,9 @@
       var price = Number(offer && offer.price);
       if (!Number.isFinite(price) || price <= 0) return null;
       var duration = Number(offer && offer.duration);
-      if (Number.isFinite(duration) && duration > 0) return Math.round(price / duration);
-      return Math.round(price);
+      var amount = Number.isFinite(duration) && duration > 0 ? price / duration : price;
+      if (!Number.isFinite(amount) || amount < 50) return null;
+      return Math.round(amount);
     }
 
     function normalizeCity(value) {
@@ -1749,41 +1773,19 @@
       var twDescEl = document.getElementById('page-twitter-desc');
       if (twDescEl) twDescEl.setAttribute('content', descText);
       var canonicalEl = document.getElementById('page-canonical');
-      var canonicalSlug = (params.get('slug') || '').trim();
-      if (!canonicalSlug && displayName) {
-        canonicalSlug = displayName
-          .toLowerCase()
-          .replace(/[^a-z0-9\s-]/g, ' ')
-          .trim()
-          .replace(/\s+/g, '-')
-          .replace(/-+/g, '-');
-      }
-      var canonicalValue = 'https://www.jetztbuchbar.de/hotel.html?id=' + encodeURIComponent(h.giataId || hotelId)
-        + (canonicalSlug ? ('&slug=' + encodeURIComponent(canonicalSlug)) : '');
+      var canonicalValue = 'https://www.jetztbuchbar.de/hotel.html?id=' + encodeURIComponent(h.giataId || hotelId);
       if (canonicalEl) canonicalEl.setAttribute('href', canonicalValue);
       var ogUrlEl = document.getElementById('page-og-url');
       if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalValue);
 
-      // JSON-LD
-      var ratingCount = Number(h.googleReviews || 0);
-      var schema = {
-        '@context': 'https://schema.org', '@type': 'Hotel',
-        'name': displayName, 'description': descText,
-        'url': canonicalValue,
-        'address': { '@type': 'PostalAddress', 'addressLocality': h.city || '', 'addressCountry': h.country || '' },
-        'aggregateRating': {
-          '@type': 'AggregateRating',
-          'ratingValue': scoreLabel,
-          'bestRating': '10',
-          'ratingCount': String(ratingCount > 0 ? ratingCount : 1)
-        }
-      };
-      if (h.stars) schema['starRating'] = { '@type': 'Rating', 'ratingValue': String(h.stars), 'bestRating': '5' };
-      if (h.lat && h.lng) schema['geo'] = { '@type': 'GeoCoordinates', 'latitude': h.lat, 'longitude': h.lng };
-      if (h.images && h.images[0]) schema['image'] = h.images[0];
-      var ldEl = document.createElement('script');
-      ldEl.type = 'application/ld+json'; ldEl.textContent = JSON.stringify(schema);
-      document.head.appendChild(ldEl);
+      // JSON-LD über den wiederverwendbaren Schema.org-Helper
+      if (window.JBSchema) {
+        window.JBSchema.hotel(h, {
+          name: displayName,
+          url: canonicalValue,
+          id: 'schema-hotel'
+        });
+      }
 
       // Galerie
       var imgs = (h.allImages && h.allImages.length) ? h.allImages : (h.images || []);

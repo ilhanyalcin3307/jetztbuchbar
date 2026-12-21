@@ -103,17 +103,18 @@ if (!window.JB_COMPARE) {
     var price = Number(offer && offer.price);
     if (!Number.isFinite(price) || price <= 0) return null;
     var duration = Number(offer && offer.duration);
-    if (Number.isFinite(duration) && duration > 0) return Math.round(price / duration);
-    return Math.round(price);
+    var perPersonPrice = Number.isFinite(duration) && duration > 0 ? price / duration : price;
+    if (!Number.isFinite(perPersonPrice) || perPersonPrice < 50) return null;
+    return Math.round(perPersonPrice);
   }
 
   function getLiveAffiliateOffers(hotel) {
     var offers = Array.isArray(hotel && hotel.affiliateOffers) ? hotel.affiliateOffers : [];
     offers = offers.filter(function(offer) {
-      return offer && offer.deeplink && Number.isFinite(Number(offer.price)) && Number(offer.price) > 0;
+      return offer && offer.deeplink && displayPriceValue(offer) != null;
     });
 
-    if (!offers.length && hotel && hotel.affiliateOffer && hotel.affiliateOffer.deeplink && Number.isFinite(Number(hotel.affiliateOffer.price)) && Number(hotel.affiliateOffer.price) > 0) {
+    if (!offers.length && hotel && hotel.affiliateOffer && hotel.affiliateOffer.deeplink && displayPriceValue(hotel.affiliateOffer) != null) {
       offers = [hotel.affiliateOffer];
     }
 
@@ -141,6 +142,10 @@ if (!window.JB_COMPARE) {
       return String(offer.provider || '').toLowerCase().indexOf('lidl') !== -1;
     });
     return hasAlltours && hasLidl;
+  }
+
+  function hasAnyLiveAffiliatePrice(hotel) {
+    return getLiveAffiliateOffers(hotel).length > 0;
   }
 
   function normalizeThemeText(value) {
@@ -258,10 +263,22 @@ if (!window.JB_COMPARE) {
   function getTravelWindowLabel(validFrom, validTo) {
     var from = parseOfferDate(validFrom);
     var to = parseOfferDate(validTo);
-    if (from && to) return formatDateDE(from) + ' - ' + formatDateDE(to);
-    if (from) return formatDateDE(from);
-    if (to) return formatDateDE(to);
-    return 'Reisezeitraum im Partnerangebot waehlbar';
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    function dateTimestamp(parts) {
+      return parts ? new Date(parts.y, parts.m - 1, parts.d).getTime() : null;
+    }
+
+    var todayTimestamp = today.getTime();
+    var fromTimestamp = dateTimestamp(from);
+    var toTimestamp = dateTimestamp(to);
+
+    if (to && toTimestamp < todayTimestamp) return 'Aktuelle Termine prüfen';
+    if (from && to && fromTimestamp >= todayTimestamp) return formatDateDE(from) + ' - ' + formatDateDE(to);
+    if (to && toTimestamp >= todayTimestamp) return 'Aktuelle Termine prüfen';
+    if (from && fromTimestamp >= todayTimestamp) return formatDateDE(from);
+    return 'Reisezeitraum im Partnerangebot wählbar';
   }
 
   var _jbUid = 0;
@@ -461,7 +478,7 @@ if (!window.JB_COMPARE) {
         }).join('');
         priceHtml = '<div class="hc-price-stack">' + offerCards + '</div>';
       } else {
-        priceHtml = '<div class="hc-price-stack"><div class="hc-price hc-price--fallback"><span class="hc-price-copy"><strong>Auf Anfrage</strong></span></div></div>';
+        priceHtml = '<div class="hc-price-stack"><div class="hc-price hc-price--fallback"><span class="hc-price-copy"><strong>Preis prüfen</strong></span></div></div>';
       }
 
       var btnRowClass = 'hc-btn-row hc-btn-row--no-book';
@@ -480,11 +497,10 @@ if (!window.JB_COMPARE) {
         +'<div class="hc-stars">'+starsHtml(h.stars||0)+'</div>'
         +'<div class="hc-name">'+esc(h.name)+'</div>'
         +'<div class="hc-loc">📍 '+esc(h.city||'')+((h.country||CC_NAMES[h.cc])?' · '+esc(h.country||CC_NAMES[h.cc]||''):'')+'</div>'
-        +'<div class="jb-views">👁 …</div>'
         +priceHtml
         +(badges?'<div class="hc-badges">'+badges+'</div>':'')
         +'<div class="'+btnRowClass+'">'
-        +'<a href="/hotel.html?id='+esc(h.giataId)+'&slug='+toSlug(h.name)+'" class="hc-btn hc-btn-details hc-btn--details">Mehr Details</a>'
+        +'<a href="/hotel.html?id='+esc(h.giataId)+'" class="hc-btn hc-btn-details hc-btn--details">Mehr Details</a>'
         +'</div>'
         +'</div>'
         +'</div>';
@@ -632,32 +648,6 @@ if (!window.JB_COMPARE) {
     });
   }
   // ── View Counter ────────────────────────────────────────────────────────────────────────
-  function jbFmtViews(n) {
-    return Number(n).toLocaleString('de-DE');
-  }
-
-  function jbLoadViews(container) {
-    container.querySelectorAll('[data-hotel-id]').forEach(function(card) {
-      var id    = card.getAttribute('data-hotel-id');
-      var badge = card.querySelector('.jb-views');
-      if (!id || !badge) return;
-      var sk = 'jb_v_' + id;
-      var cached = null;
-      try { cached = sessionStorage.getItem(sk); } catch(e) {}
-      if (cached !== null) {
-        badge.textContent = '👁 ' + jbFmtViews(Number(cached)) + ' Mal angesehen';
-        return;
-      }
-      fetch('/api/views?id=' + encodeURIComponent(id), { method: 'POST' })
-        .then(function(r) { return r.ok ? r.json() : null; })
-        .then(function(d) {
-          var c = d && d.count != null ? d.count : 0;
-          try { sessionStorage.setItem(sk, String(c)); } catch(e) {}
-          badge.textContent = '👁 ' + jbFmtViews(c) + ' Mal angesehen';
-        })
-        .catch(function() { badge.textContent = ''; });
-    });
-  }
   // ── Bootstrap ────────────────────────────────────────────────────────────────
   function init() {
     var containers = document.querySelectorAll('[data-hotel-carousel]');
@@ -710,14 +700,16 @@ if (!window.JB_COMPARE) {
               hotels = applyThemeSelection(hotels, type);
 
               if (priceOnly) {
-                hotels = hotels.filter(hasBothLiveAffiliatePrices).slice(0, 8);
+                var strictHotels = hotels.filter(hasBothLiveAffiliatePrices);
+                hotels = strictHotels.length ? strictHotels : hotels.filter(hasAnyLiveAffiliatePrice);
+                hotels = hotels.slice(0, 8);
                 if (!hotels.length) {
                   container.innerHTML='<p style="color:#9aa8a1;padding:2rem 0;text-align:center">Derzeit keine Hotels mit Alltours- und Lidl-Reisen-Preisen verfuegbar. Wir aktualisieren diese Auswahl laufend.</p>';
                   return;
                 }
               }
 
-              if(hotels.length) { renderHotels(container,hotels); updateStickyBar(); jbLoadViews(container); }
+              if(hotels.length) { renderHotels(container,hotels); updateStickyBar(); }
               else container.innerHTML='<p style="color:#9aa8a1;padding:2rem 0;text-align:center">Keine Hotel-Daten verfügbar.</p>';
             });
           })
@@ -737,13 +729,15 @@ if (!window.JB_COMPARE) {
           valid = applyThemeSelection(valid, type);
           valid.sort(function(a,b){ return b._score-a._score; });
           if (priceOnly) {
-            valid = valid.filter(hasBothLiveAffiliatePrices).slice(0, 8);
+            var strictValid = valid.filter(hasBothLiveAffiliatePrices);
+            valid = strictValid.length ? strictValid : valid.filter(hasAnyLiveAffiliatePrice);
+            valid = valid.slice(0, 8);
             if (!valid.length) {
               container.innerHTML='<p style="color:#9aa8a1;padding:2rem 0;text-align:center">Derzeit keine Hotels mit Alltours- und Lidl-Reisen-Preisen verfuegbar. Wir aktualisieren diese Auswahl laufend.</p>';
               return;
             }
           }
-          if(valid.length) { renderHotels(container,valid); updateStickyBar(); jbLoadViews(container); }
+          if(valid.length) { renderHotels(container,valid); updateStickyBar(); }
           else container.innerHTML='<p style="color:#9aa8a1;padding:2rem 0;text-align:center">Keine Hotel-Daten verfügbar.</p>';
         });
       }

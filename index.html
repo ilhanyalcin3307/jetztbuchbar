@@ -33,12 +33,7 @@
         "url": "https://www.jetztbuchbar.de/",
         "name": "JetztBuchbar.de",
         "description": "Flüge und Hotels direkt vergleichen und günstig buchen. Top Reiseangebote für Türkei, Spanien, Griechenland und weltweit.",
-        "inLanguage": "de",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": { "@type": "EntryPoint", "urlTemplate": "https://www.jetztbuchbar.de/?q={search_term_string}" },
-          "query-input": "required name=search_term_string"
-        }
+        "inLanguage": "de"
       },
       {
         "@type": "TravelAgency",
@@ -68,13 +63,13 @@
     }
 
     :root {
-      --bg: #0a0a0a;
-      --bg-card: #121212;
-      --accent: #00c896;
-      --accent-dark: #00a87e;
-      --text: #f0f0f0;
-      --text-muted: #888;
-      --border: #1e1e1e;
+      --bg: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --accent: #007f67;
+      --accent-dark: #006b57;
+      --text: #172033;
+      --text-muted: #5f6b7a;
+      --border: #dde5ed;
       --radius: 12px;
     }
 
@@ -100,7 +95,7 @@
       justify-content: space-between;
       padding: 0 clamp(1.25rem, 5vw, 3rem);
       height: 64px;
-      background: rgba(10,10,10,0.88);
+      background: rgba(255,255,255,0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -312,7 +307,7 @@
     /* ── REISEZIELE CARDS ── */
 
     .destinations {
-      padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+      padding: clamp(2rem, 3.5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
       max-width: 1260px;
       margin: 0 auto;
     }
@@ -329,7 +324,7 @@
     .destinations-sub {
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .dest-grid {
@@ -1219,7 +1214,7 @@
   <style>
     /* ══ Reiseziel-Battle Block ══ */
     .rb-section {
-      padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+      padding: clamp(2rem, 3.5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
       max-width: 1260px;
       margin: 0 auto;
     }
@@ -1229,7 +1224,7 @@
     }
     .rb-header {
       text-align: left;
-      margin-bottom: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 1.25rem;
     }
     .rb-header h2 {
       font-size: clamp(1.5rem, 3vw, 2.1rem);
@@ -1269,6 +1264,41 @@
       padding-bottom: 4px;
     }
     .rb-grid::-webkit-scrollbar { display: none; }
+    .rb-grid-limited .rb-card:nth-child(n+7) { display: none; }
+
+    .section-view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      margin-top: 1rem;
+      padding: .55rem .9rem;
+      border: 1px solid #0b4a42;
+      border-radius: 8px;
+      background: #0b4a42;
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .story-grid-limited .story-card:nth-child(n+9) { display: none; }
+
+    body { background: #FFFFFF; color: #172033; }
+    header, .mega-menu, .mobile-nav { background: #FFFFFF !important; }
+    header { border-bottom: 1px solid #dde5ed; }
+    .logo-slogan, nav a, .nav-dropdown > button, .nav-icon-link, .lang-dropdown > button,
+    .mega-col a, .mega-col a.sub-link, .mobile-nav-section a, .mobile-nav-section a.sub-link {
+      color: #5f6b7a !important;
+    }
+    .mega-col a.country-link, .mobile-nav-section a.country-link { color: #172033 !important; }
+    .hc-card { background: #FFFFFF !important; border-color: #dde5ed !important; box-shadow: 0 10px 28px rgba(23,32,51,.10) !important; }
+    .hc-card:hover { box-shadow: 0 16px 34px rgba(23,32,51,.16) !important; }
+    .hc-name, .hc-price strong, .hc-price-prefix { color: #172033 !important; }
+    .hc-loc, .hc-price-date, .hc-badge, .jb-views { color: #5f6b7a !important; }
+    .hc-price { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+    .hc-price--fallback { background: #eef2f6 !important; }
+    .hc-badge { background: #edf7f4 !important; border-color: #b9ddd4 !important; }
+    .hc-arrow { background: #FFFFFF !important; border-color: #cbd5e1 !important; color: #172033 !important; }
 
     /* ── Card ── */
     .rb-card {
@@ -1515,192 +1545,304 @@
     <div class="rb-header">
       <h2>Reiseziel-<span>Battle</span> 2026</h2>
       <p>Zwei Destinationen. Direkter Vergleich. Finde dein perfektes Ziel.</p>
+      <a href="/reisebattle/" style="display:inline-flex;align-items:center;gap:.45rem;margin-top:.85rem;padding:.48rem .95rem;border-radius:999px;border:1px solid rgba(0,200,150,.38);background:rgba(0,200,150,.1);color:#7ff3d2;font-size:.78rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;">Zum Reisebattle Hub <span aria-hidden="true">↗</span></a>
     </div>
     <div class="rb-scroll-wrap">
-    <div class="rb-grid">
+    <div class="rb-grid rb-grid-limited">
 
-      <!-- ── Karte 1: Mallorca vs. Kreta ── -->
-      <a href="/vergleiche/mallorca-vs-kreta/" class="rb-card">
+      <!-- Karte 1: Türkei vs Griechenland -->
+      <a href="/vergleiche/tuerkei-vs-griechenland/" class="rb-card">
         <div class="rb-split">
-          <!-- Linke Hälfte: Mallorca -->
-          <div class="rb-half" data-cc="ES">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=75&auto=format&fit=crop" alt="Mallorca" loading="lazy">
-            <div class="rb-badge rb-badge-tl">✈️ Nur 2h Flug</div>
-            <div class="rb-half-body">
-              <div class="rb-dest-name">Mallorca</div>
-              <div class="rb-dest-tagline">Feine Sandstrände &amp;<br>pulsierendes Leben</div>
-              <div class="rb-temp">🌡️ 27°C · Jun–Sep</div>
-            </div>
-          </div>
-          <!-- Rechte Hälfte: Kreta -->
-          <div class="rb-half" data-cc="GR">
-            <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=700&q=75&auto=format&fit=crop" alt="Kreta" loading="lazy">
-            <div class="rb-badge rb-badge-tr">💶 25% Günstiger</div>
-            <div class="rb-half-body">
-              <div class="rb-dest-name">Kreta</div>
-              <div class="rb-dest-tagline">Wilde Schluchten &amp;<br>antike Geheimnisse</div>
-              <div class="rb-temp">🌡️ 28°C · Jun–Sep</div>
-            </div>
-          </div>
-          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
-        </div>
-        <div class="rb-tagline">
-          <span>🎉 Party &amp; Lifestyle</span>
-          <span>🏛️ Antike Kultur</span>
-        </div>
-      </a>
-
-      <!-- ── Karte 2: Türkei vs. Ägypten ── -->
-      <a href="/vergleiche/tuerkei-vs-aegypten/" class="rb-card">
-        <div class="rb-split">
-          <!-- Linke Hälfte: Türkei -->
           <div class="rb-half" data-cc="TR">
             <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=700&q=75&auto=format&fit=crop" alt="Türkei" loading="lazy">
-            <div class="rb-badge rb-badge-tl">👨‍👩‍👧 Familien-König</div>
+            <div class="rb-badge rb-badge-tl">🏖️ Top Preis-Leistung</div>
             <div class="rb-half-body">
               <div class="rb-dest-name">Türkei</div>
-              <div class="rb-dest-tagline">Traumhafte Resorts &amp;<br>türkisblaues Meer</div>
+              <div class="rb-dest-tagline">Resorts, Strände &amp;<br>kurze Transfers</div>
               <div class="rb-temp">🌡️ 31°C · Jun–Okt</div>
             </div>
           </div>
-          <!-- Rechte Hälfte: Ägypten -->
-          <div class="rb-half" data-cc="EG">
-            <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?w=700&q=75&auto=format&fit=crop" alt="Ägypten" loading="lazy">
-            <div class="rb-badge rb-badge-tr">☀️ Ganzjahres-Sonne</div>
-            <div class="rb-half-body">
-              <div class="rb-dest-name">Ägypten</div>
-              <div class="rb-dest-tagline">Pyramiden &amp;<br>Top-Schnorchelreviere</div>
-              <div class="rb-temp">🌡️ 26°C · Okt–Apr</div>
-            </div>
-          </div>
-          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
-        </div>
-        <div class="rb-tagline">
-          <span>🏖️ Premium Resorts</span>
-          <span>🤿 Unterwasserwelt</span>
-        </div>
-      </a>
-
-      <!-- ── Karte 3: Dubai vs. Abu Dhabi ── -->
-      <a href="/vergleiche/dubai-vs-abu-dhabi/" class="rb-card">
-        <div class="rb-split">
-          <!-- Linke Hälfte: Dubai -->
-          <div class="rb-half" data-cc="AE">
-            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=75&auto=format&fit=crop" alt="Dubai" loading="lazy">
-            <div class="rb-badge rb-badge-tl">🏙️ Skyline &amp; Luxus</div>
-            <div class="rb-half-body">
-              <div class="rb-dest-name">Dubai</div>
-              <div class="rb-dest-tagline">Wolkenkratzer, Malls &amp;<br>Wüsten-Abenteuer</div>
-              <div class="rb-temp">🌡️ 24°C · Okt–Apr</div>
-            </div>
-          </div>
-          <!-- Rechte Hälfte: Abu Dhabi -->
-          <div class="rb-half" data-cc="AE">
-            <img src="https://images.unsplash.com/photo-1558008258-3256797b43f3?w=700&q=75&auto=format&fit=crop" alt="Abu Dhabi" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1568699804053-91a45cc7e7f6?w=700&q=75&auto=format&fit=crop'">
-            <div class="rb-badge rb-badge-tr">🏛️ Louvre &amp; Ruhe</div>
-            <div class="rb-half-body">
-              <div class="rb-dest-name">Abu Dhabi</div>
-              <div class="rb-dest-tagline">Kultur, Moscheen &amp;<br>ruhige Strandlagen</div>
-              <div class="rb-temp">🌡️ 23°C · Nov–Mär</div>
-            </div>
-          </div>
-          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
-        </div>
-        <div class="rb-tagline">
-          <span>✨ Glamour &amp; Nightlife</span>
-          <span>🕌 Kultur &amp; Tradition</span>
-        </div>
-      </a>
-
-      <!-- Karte 4: Griechenland vs Kroatien -->
-      <a href="/vergleiche/griechenland-vs-kroatien/" class="rb-card">
-        <div class="rb-split">
           <div class="rb-half" data-cc="GR">
             <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700&q=75&auto=format&fit=crop" alt="Griechenland" loading="lazy">
-            <div class="rb-badge rb-badge-tl">🏛️ Antike Inseln</div>
+            <div class="rb-badge rb-badge-tr">🏛️ Inselvielfalt</div>
             <div class="rb-half-body">
               <div class="rb-dest-name">Griechenland</div>
-              <div class="rb-dest-tagline">Santorini, Mykonos &amp;<br>Ikonische Sonnenuntergänge</div>
+              <div class="rb-dest-tagline">Santorini, Kreta &amp;<br>authentische Tavernen</div>
               <div class="rb-temp">🌡️ 28°C · Jun–Sep</div>
+            </div>
+          </div>
+          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
+        </div>
+        <div class="rb-tagline">
+          <span>💶 Value &amp; Resort</span>
+          <span>🧿 Kultur &amp; Inseln</span>
+        </div>
+      </a>
+
+      <!-- Karte 2: Türkei vs Kroatien -->
+      <a href="/vergleiche/tuerkei-vs-kroatien/" class="rb-card">
+        <div class="rb-split">
+          <div class="rb-half" data-cc="TR">
+            <img src="https://images.unsplash.com/photo-1648644769787-6e4f77f26703?w=700&q=75&auto=format&fit=crop" alt="Türkei" loading="lazy">
+            <div class="rb-badge rb-badge-tl">👨‍👩‍👧 Familienhotels</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Türkei</div>
+              <div class="rb-dest-tagline">All Inclusive &amp;<br>große Anlagen</div>
+              <div class="rb-temp">🌡️ 30°C · Jun–Sep</div>
             </div>
           </div>
           <div class="rb-half" data-cc="HR">
             <img src="https://images.unsplash.com/photo-1612621450155-a574ebb71f9e?w=700&q=75&auto=format&fit=crop" alt="Kroatien" loading="lazy">
-            <div class="rb-badge rb-badge-tr">🌊 Klarste Meere</div>
+            <div class="rb-badge rb-badge-tr">🚗 Nähe &amp; Flex</div>
             <div class="rb-half-body">
               <div class="rb-dest-name">Kroatien</div>
-              <div class="rb-dest-tagline">Plitvicer Seen &amp;<br>Adriatische Traumküsten</div>
+              <div class="rb-dest-tagline">Adria, Buchten &amp;<br>Roadtrip-Feeling</div>
               <div class="rb-temp">🌡️ 26°C · Jun–Sep</div>
             </div>
           </div>
           <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
         </div>
         <div class="rb-tagline">
-          <span>🗿 Santorini &amp; Mykonos</span>
-          <span>🏔️ Nationalparks &amp; Seen</span>
+          <span>🏨 Resort-Komfort</span>
+          <span>🌊 Adria-Küste</span>
         </div>
       </a>
 
-      <!-- Karte 5: Portugal vs Marokko -->
-      <a href="/vergleiche/portugal-vs-marokko/" class="rb-card">
+      <!-- Karte 3: Ägypten vs Griechenland -->
+      <a href="/vergleiche/aegypten-vs-griechenland/" class="rb-card">
         <div class="rb-split">
-          <div class="rb-half" data-cc="PT">
-            <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=700&q=75&auto=format&fit=crop" alt="Portugal" loading="lazy">
-            <div class="rb-badge rb-badge-tl">🏄 Surf-Paradies</div>
+          <div class="rb-half" data-cc="EG">
+            <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?w=700&q=75&auto=format&fit=crop" alt="Ägypten" loading="lazy">
+            <div class="rb-badge rb-badge-tl">☀️ Wintersonne</div>
             <div class="rb-half-body">
-              <div class="rb-dest-name">Portugal</div>
-              <div class="rb-dest-tagline">Algarve-Klippen &amp;<br>Atlantikküste</div>
-              <div class="rb-temp">🌡️ 25°C · Jun–Sep</div>
+              <div class="rb-dest-name">Ägypten</div>
+              <div class="rb-dest-tagline">Rotes Meer &amp;<br>starkes Budget</div>
+              <div class="rb-temp">🌡️ 26°C · Okt–Apr</div>
             </div>
           </div>
-          <div class="rb-half" data-cc="MA">
-            <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=700&q=75&auto=format&fit=crop" alt="Marokko" loading="lazy">
-            <div class="rb-badge rb-badge-tr">🐪 Sahara &amp; Souks</div>
+          <div class="rb-half" data-cc="GR">
+            <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=700&q=75&auto=format&fit=crop" alt="Griechenland" loading="lazy">
+            <div class="rb-badge rb-badge-tr">🍽️ Inselküche</div>
             <div class="rb-half-body">
-              <div class="rb-dest-name">Marokko</div>
-              <div class="rb-dest-tagline">Sahara, Medinas &amp;<br>1001 Nacht</div>
-              <div class="rb-temp">🌡️ 26°C · Mär–Mai</div>
+              <div class="rb-dest-name">Griechenland</div>
+              <div class="rb-dest-tagline">Inseln, Tavernen &amp;<br>Sommeratmosphäre</div>
+              <div class="rb-temp">🌡️ 28°C · Jun–Sep</div>
             </div>
           </div>
           <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
         </div>
         <div class="rb-tagline">
-          <span>🌊 Atlantikküste</span>
-          <span>🕌 1001 Nacht</span>
+          <span>🤿 Riff &amp; Sonne</span>
+          <span>🧿 Inselflair</span>
         </div>
       </a>
 
-      <!-- Karte 6: Zypern vs Malta -->
-      <a href="/vergleiche/zypern-vs-malta/" class="rb-card">
+      <!-- Karte 4: Mallorca vs Türkei -->
+      <a href="/vergleiche/mallorca-vs-tuerkei/" class="rb-card">
         <div class="rb-split">
+          <div class="rb-half" data-cc="ES">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=75&auto=format&fit=crop" alt="Mallorca" loading="lazy">
+            <div class="rb-badge rb-badge-tl">✈️ Kürzere Anreise</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Mallorca</div>
+              <div class="rb-dest-tagline">Buchten, Lifestyle &amp;<br>Balearen-Flair</div>
+              <div class="rb-temp">🌡️ 27°C · Jun–Sep</div>
+            </div>
+          </div>
+          <div class="rb-half" data-cc="TR">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=700&q=75&auto=format&fit=crop" alt="Türkei" loading="lazy">
+            <div class="rb-badge rb-badge-tr">💶 Mehr fürs Geld</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Türkei</div>
+              <div class="rb-dest-tagline">Große Resorts &amp;<br>All-Inclusive-Deals</div>
+              <div class="rb-temp">🌡️ 30°C · Jun–Okt</div>
+            </div>
+          </div>
+          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
+        </div>
+        <div class="rb-tagline">
+          <span>🍸 Insel-Lifestyle</span>
+          <span>🏨 Hotel-Value</span>
+        </div>
+      </a>
+
+      <!-- Karte 5: Kreta vs Türkei -->
+      <a href="/vergleiche/kreta-vs-tuerkei/" class="rb-card">
+        <div class="rb-split">
+          <div class="rb-half" data-cc="GR">
+            <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=700&q=75&auto=format&fit=crop" alt="Kreta" loading="lazy">
+            <div class="rb-badge rb-badge-tl">🥾 Natur &amp; Kultur</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Kreta</div>
+              <div class="rb-dest-tagline">Schluchten, Strände &amp;<br>griechische Küche</div>
+              <div class="rb-temp">🌡️ 28°C · Jun–Sep</div>
+            </div>
+          </div>
+          <div class="rb-half" data-cc="TR">
+            <img src="https://images.unsplash.com/photo-1648644769787-6e4f77f26703?w=700&q=75&auto=format&fit=crop" alt="Türkei" loading="lazy">
+            <div class="rb-badge rb-badge-tr">🏝️ Resort-Dichte</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Türkei</div>
+              <div class="rb-dest-tagline">Komfort &amp;<br>familienfreundliche Anlagen</div>
+              <div class="rb-temp">🌡️ 30°C · Jun–Okt</div>
+            </div>
+          </div>
+          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
+        </div>
+        <div class="rb-tagline">
+          <span>🌿 Authentisch</span>
+          <span>💎 Komfort</span>
+        </div>
+      </a>
+
+      <!-- Karte 6: Türkei vs Zypern -->
+      <a href="/vergleiche/tuerkei-vs-zypern/" class="rb-card">
+        <div class="rb-split">
+          <div class="rb-half" data-cc="TR">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=700&q=75&auto=format&fit=crop" alt="Türkei" loading="lazy">
+            <div class="rb-badge rb-badge-tl">🏨 Resort-Auswahl</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Türkei</div>
+              <div class="rb-dest-tagline">Preisvorteil &amp;<br>viele Hotelkonzepte</div>
+              <div class="rb-temp">🌡️ 31°C · Jun–Okt</div>
+            </div>
+          </div>
           <div class="rb-half" data-cc="CY">
             <img src="https://images.unsplash.com/photo-1664993118495-6647529d58d5?w=700&q=75&auto=format&fit=crop" alt="Zypern" loading="lazy">
-            <div class="rb-badge rb-badge-tl">☀️ 350 Sonnentage</div>
+            <div class="rb-badge rb-badge-tr">☀️ Lange Saison</div>
             <div class="rb-half-body">
               <div class="rb-dest-name">Zypern</div>
-              <div class="rb-dest-tagline">Aphrodites Insel &amp;<br>Kristallklare Buchten</div>
-              <div class="rb-temp">🌡️ 29°C · Jun–Sep</div>
+              <div class="rb-dest-tagline">Warme Buchten &amp;<br>Inselcharakter</div>
+              <div class="rb-temp">🌡️ 29°C · Mai–Okt</div>
+            </div>
+          </div>
+          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
+        </div>
+        <div class="rb-tagline">
+          <span>💶 Value Deals</span>
+          <span>🏖️ Inselsonne</span>
+        </div>
+      </a>
+
+      <!-- Karte 7: Kreta vs Zypern -->
+      <a href="/vergleiche/kreta-vs-zypern/" class="rb-card">
+        <div class="rb-split">
+          <div class="rb-half" data-cc="GR">
+            <img src="https://images.unsplash.com/photo-1558870964-72e29d300edd?w=700&q=75&auto=format&fit=crop" alt="Kreta" loading="lazy">
+            <div class="rb-badge rb-badge-tl">🧭 Mehr Vielfalt</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Kreta</div>
+              <div class="rb-dest-tagline">Berge, Buchten &amp;<br>Roadtrip-Potenzial</div>
+              <div class="rb-temp">🌡️ 28°C · Jun–Sep</div>
+            </div>
+          </div>
+          <div class="rb-half" data-cc="CY">
+            <img src="https://images.unsplash.com/photo-1664993118495-6647529d58d5?w=700&q=75&auto=format&fit=crop" alt="Zypern" loading="lazy">
+            <div class="rb-badge rb-badge-tr">🌞 Extra sonnig</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Zypern</div>
+              <div class="rb-dest-tagline">Lange Saison &amp;<br>entspannte Badeorte</div>
+              <div class="rb-temp">🌡️ 29°C · Mai–Okt</div>
+            </div>
+          </div>
+          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
+        </div>
+        <div class="rb-tagline">
+          <span>🌿 Naturfokus</span>
+          <span>☀️ Saisonlänge</span>
+        </div>
+      </a>
+
+      <!-- Karte 8: Portugal vs Zypern -->
+      <a href="/vergleiche/portugal-vs-zypern/" class="rb-card">
+        <div class="rb-split">
+          <div class="rb-half" data-cc="PT">
+            <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=700&q=75&auto=format&fit=crop" alt="Portugal" loading="lazy">
+            <div class="rb-badge rb-badge-tl">🌊 Atlantik-Flair</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Portugal</div>
+              <div class="rb-dest-tagline">Küstenorte, Surfen &amp;<br>Rundreise-Vibes</div>
+              <div class="rb-temp">🌡️ 25°C · Jun–Sep</div>
+            </div>
+          </div>
+          <div class="rb-half" data-cc="CY">
+            <img src="https://images.unsplash.com/photo-1664993118495-6647529d58d5?w=700&q=75&auto=format&fit=crop" alt="Zypern" loading="lazy">
+            <div class="rb-badge rb-badge-tr">🏝️ Mittelmeer pur</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Zypern</div>
+              <div class="rb-dest-tagline">Badeurlaub &amp;<br>warme Wassertemperaturen</div>
+              <div class="rb-temp">🌡️ 29°C · Jun–Okt</div>
+            </div>
+          </div>
+          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
+        </div>
+        <div class="rb-tagline">
+          <span>🏄 Aktiv &amp; Küste</span>
+          <span>🏖️ Sonne &amp; Baden</span>
+        </div>
+      </a>
+
+      <!-- Karte 9: Griechenland vs Malta -->
+      <a href="/vergleiche/griechenland-vs-malta/" class="rb-card">
+        <div class="rb-split">
+          <div class="rb-half" data-cc="GR">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700&q=75&auto=format&fit=crop" alt="Griechenland" loading="lazy">
+            <div class="rb-badge rb-badge-tl">🗺️ Große Auswahl</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Griechenland</div>
+              <div class="rb-dest-tagline">Viele Inseln &amp;<br>starke Hotelvielfalt</div>
+              <div class="rb-temp">🌡️ 28°C · Jun–Sep</div>
             </div>
           </div>
           <div class="rb-half" data-cc="MT">
             <img src="https://images.unsplash.com/photo-1730190206154-66bf41958e62?w=700&q=75&auto=format&fit=crop" alt="Malta" loading="lazy">
-            <div class="rb-badge rb-badge-tr">🤿 Weltklasse-Tauchen</div>
+            <div class="rb-badge rb-badge-tr">🏰 Kultur kompakt</div>
             <div class="rb-half-body">
               <div class="rb-dest-name">Malta</div>
-              <div class="rb-dest-tagline">Ritterfestungen &amp;<br>Blue Lagoon</div>
+              <div class="rb-dest-tagline">Kurze Wege &amp;<br>historische Altstädte</div>
               <div class="rb-temp">🌡️ 27°C · Jun–Sep</div>
             </div>
           </div>
           <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
         </div>
         <div class="rb-tagline">
-          <span>🏖️ Aphrodites Insel</span>
-          <span>🏰 Ritter-Geschichte</span>
+          <span>🌅 Inselvielfalt</span>
+          <span>🏛️ Geschichte dicht</span>
+        </div>
+      </a>
+
+      <!-- Karte 10: Ägypten vs Dubai -->
+      <a href="/vergleiche/aegypten-vs-dubai/" class="rb-card">
+        <div class="rb-split">
+          <div class="rb-half" data-cc="EG">
+            <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?w=700&q=75&auto=format&fit=crop" alt="Ägypten" loading="lazy">
+            <div class="rb-badge rb-badge-tl">🌤️ Wintervorteil</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Ägypten</div>
+              <div class="rb-dest-tagline">Sonne, Riff &amp;<br>starkes Budget</div>
+              <div class="rb-temp">🌡️ 26°C · Okt–Apr</div>
+            </div>
+          </div>
+          <div class="rb-half" data-cc="AE">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=75&auto=format&fit=crop" alt="Dubai" loading="lazy">
+            <div class="rb-badge rb-badge-tr">🏙️ Premium City</div>
+            <div class="rb-half-body">
+              <div class="rb-dest-name">Dubai</div>
+              <div class="rb-dest-tagline">Luxus, Skyline &amp;<br>Wüstenabenteuer</div>
+              <div class="rb-temp">🌡️ 24°C · Okt–Apr</div>
+            </div>
+          </div>
+          <div class="rb-vs"><img src="/images/vs-badge.png" alt="VS" loading="lazy"></div>
+        </div>
+        <div class="rb-tagline">
+          <span>🤿 Rotes Meer</span>
+          <span>✨ Luxus &amp; Lifestyle</span>
         </div>
       </a>
 
     </div>
     </div><!-- /.rb-scroll-wrap -->
+    <a class="section-view-all" href="/reisebattle/">Alle Battles anzeigen <span aria-hidden="true">→</span></a>
   </section>
 
   <script>
@@ -1791,7 +1933,7 @@
     <h2>Beliebte <span>Reiseziele</span></h2>
     <p class="destinations-sub">Günstige Urlaubsreisen nach Türkei, Griechenland, Spanien und in über 15 weitere Länder – mit aktuellen Reiseangeboten, Klimatipps und hilfreichen Infos für 2026.</p>
     <div class="story-scroll-wrap">
-    <div class="story-grid" id="story-grid-laender">
+    <div class="story-grid story-grid-limited" id="story-grid-laender">
       <a href="/tuerkei/" class="story-card">
         <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=75&auto=format&fit=crop" alt="Türkei" loading="lazy" class="story-img">
         <div class="story-overlay"></div>
@@ -1998,6 +2140,7 @@
       </a>
     </div>
     </div><!-- /.story-scroll-wrap -->
+    <a class="section-view-all" href="/themen/">Alle Reiseziele anzeigen <span aria-hidden="true">→</span></a>
     <script>
       (function(){
         var CC_TO_COUNTRY = {
@@ -2034,7 +2177,7 @@
 
             var countryName = CC_TO_COUNTRY[cc] || '';
             var minPrice = countryName ? minByCountry[countryName] : null;
-            if (!Number.isFinite(minPrice)) return;
+            if (!Number.isFinite(minPrice) || minPrice < 50) return;
 
             var chip = card.querySelector('.story-price-chip');
             if (!chip) {
@@ -2066,7 +2209,7 @@
             if (!cityKey) return;
 
             var minPrice = minByCity[cityKey];
-            if (!Number.isFinite(minPrice)) return;
+            if (!Number.isFinite(minPrice) || minPrice < 50) return;
 
             var chip = card.querySelector('.story-price-chip');
             if (!chip) {
@@ -2119,7 +2262,7 @@
   <section class="destinations" style="padding-top:0;" id="city-region-cards">
     <h2>Städte &amp; <span>Regionen</span></h2>
     <p class="destinations-sub">Santorini, Istanbul, Mallorca &amp; Co.: Die beliebtesten Urlaubsziele Europas und des Mittelmeerraums – mit Reiseguides, Geheimtipps und direkten Buchungsangeboten.</p>
-    <div class="story-grid">
+    <div class="story-grid story-grid-limited">
       <a href="/tuerkei/istanbul/" class="story-card">
         <img src="https://images.unsplash.com/photo-1687706297190-735fe2872d9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=75" alt="Istanbul" loading="lazy" class="story-img">
         <div class="story-overlay"></div>
@@ -2349,11 +2492,11 @@
         </div>
       </a>
       <a href="/italien/amalfikueste/" class="story-card">
-        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=75" alt="Amalfiküüste" loading="lazy" class="story-img">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=75" alt="Amalfiküste" loading="lazy" class="story-img">
         <div class="story-overlay"></div>
         <div class="story-top">
           <div class="story-flag">🍋</div>
-          <span class="story-name">Amalfiküüste</span>
+          <span class="story-name">Amalfiküste</span>
         </div>
         <div class="story-bottom">
           <span class="story-count">Italien</span>
@@ -2361,6 +2504,7 @@
         </div>
       </a>
     </div>
+    <a class="section-view-all" href="/tuerkei/">Alle Städte anzeigen <span aria-hidden="true">→</span></a>
   </section>
 
     <!-- ── THEMEN ── -->

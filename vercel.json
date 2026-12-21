@@ -4,9 +4,6 @@
   "rewrites": [
     {
       "source": "/hotel.html",
-      "has": [
-        { "type": "query", "key": "id", "value": "^[0-9]+$" }
-      ],
       "destination": "/api/hotel-ssr"
     }
   ],

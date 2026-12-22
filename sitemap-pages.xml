@@ -20,6 +20,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.jetztbuchbar.de/arb/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.jetztbuchbar.de/einreisebestimmungen/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.jetztbuchbar.de/cookie-richtlinie-eu/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
 
   <url>
     <loc>https://www.jetztbuchbar.de/kreuzfahrten/</loc>

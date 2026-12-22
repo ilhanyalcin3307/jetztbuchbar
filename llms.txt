@@ -92,4 +92,7 @@ JetztBuchbar.de ist ein deutschsprachiges Reiseinformationsportal für Urlauber 
 - https://www.jetztbuchbar.de/ueber-jetztbuchbar/ — Über JetztBuchbar
 - https://www.jetztbuchbar.de/impressum.html — Impressum
 - https://www.jetztbuchbar.de/datenschutz.html — Datenschutz
+- https://www.jetztbuchbar.de/arb/ — Allgemeine Reisebedingungen
+- https://www.jetztbuchbar.de/einreisebestimmungen/ — Einreisebestimmungen
+- https://www.jetztbuchbar.de/cookie-richtlinie-eu/ — Cookie-Richtlinie
 - sales@jetztbuchbar.de

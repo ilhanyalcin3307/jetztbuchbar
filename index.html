@@ -22,6 +22,7 @@
   <meta name="twitter:description" content="Über 2.000 Hotels mit verifizierter Ausstattung, Sicherheitslage &amp; Gästebewertungen. Finde dein bestes Hotel – kostenlos." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80" />
   <meta name="twitter:site" content="@jetztbuchbar" />
+  <script src="/components/schema-org.js"></script>
 <!-- JSON-LD: WebSite + Organization -->
   <script type="application/ld+json">
   {
@@ -41,15 +42,21 @@
         "name": "JetztBuchbar.de",
         "url": "https://www.jetztbuchbar.de/",
         "logo": "https://www.jetztbuchbar.de/",
+        "legalName": "Kosko GmbH",
         "sameAs": [
           "https://www.instagram.com/jbscore.jetztbuchbar/"
         ],
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Operngasse 34",
+          "postalCode": "1040",
           "addressLocality": "Wien",
           "addressCountry": "AT"
         },
-        "email": "sales@jetztbuchbar.de"
+        "email": "sales@jetztbuchbar.de",
+        "telephone": "+43 699 1905 0017",
+        "legalName": "Kosko GmbH",
+        "taxID": "ATU65625834"
       }
     ]
   }
@@ -1181,7 +1188,7 @@
 <body>
 
   <!-- ── HEADER ── -->
-<script src="/components/header.js"></script>
+<script src="/components/header.js?v=20261221-foundation2"></script>
 
     <!-- ── HERO + SUCHMASKE ── -->
   <div class="hero">
@@ -1541,7 +1548,7 @@
     }
   </style>
 
-  <section class="rb-section">
+  <section class="rb-section" data-schema-itemlist="Reiseziel-Battles 2026">
     <div class="rb-header">
       <h2>Reiseziel-<span>Battle</span> 2026</h2>
       <p>Zwei Destinationen. Direkter Vergleich. Finde dein perfektes Ziel.</p>
@@ -1929,7 +1936,7 @@
   </script>
 
   <!-- ── REISEZIELE ── -->
-  <section class="destinations">
+  <section class="destinations" data-schema-itemlist="Beliebte Reiseziele">
     <h2>Beliebte <span>Reiseziele</span></h2>
     <p class="destinations-sub">Günstige Urlaubsreisen nach Türkei, Griechenland, Spanien und in über 15 weitere Länder – mit aktuellen Reiseangeboten, Klimatipps und hilfreichen Infos für 2026.</p>
     <div class="story-scroll-wrap">
@@ -2259,7 +2266,7 @@
   <script src="/components/hotel-carousel.js" defer></script>
 
   <!-- ── STÄDTE & REGIONEN ── -->
-  <section class="destinations" style="padding-top:0;" id="city-region-cards">
+  <section class="destinations" style="padding-top:0;" id="city-region-cards" data-schema-itemlist="Städte und Regionen">
     <h2>Städte &amp; <span>Regionen</span></h2>
     <p class="destinations-sub">Santorini, Istanbul, Mallorca &amp; Co.: Die beliebtesten Urlaubsziele Europas und des Mittelmeerraums – mit Reiseguides, Geheimtipps und direkten Buchungsangeboten.</p>
     <div class="story-grid story-grid-limited">

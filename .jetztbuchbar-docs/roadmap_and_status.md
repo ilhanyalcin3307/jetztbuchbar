@@ -5,6 +5,19 @@
 
 ---
 
+## Hotel-Aufrufzaehler abgeschaltet (08.10.2026)
+
+- In `components/hotel-carousel.js` und `components/hotel-ranking.js` wurden die Zaehleranfragen, Session-Cache-Logik und Zaehleranzeigen entfernt.
+- `api/views.js` antwortet nur noch mit HTTP 200 und `{ count: 0, enabled: false }`, ohne Supabase- oder Netzwerkzugriff. Der Endpunkt bleibt fuer alte Browserseiten erreichbar.
+- Validiert: JavaScript-Syntax beider Komponenten, keine verbliebenen Zaehleraufrufe, drei API-Testfaelle mit null Netzwerkzugriffen; keine Editor-Diagnosen.
+- Deployment: am 08.10.2026 erfolgreich live auf `https://www.jetztbuchbar.de`; Deployment `https://jetztbuchbar-3twhbwiot-ilhanyalcin3307s-projects.vercel.app`.
+- Live-Pruefung erfolgreich: beide Komponenten ohne Zaehleraufrufe; POST `/api/views?id=4022` liefert HTTP 200 und `{ count: 0, enabled: false }`.
+- Bestehende Supabase-Daten wurden nicht geloescht. Die Abschaltung ist vor dem Entfernen der Tabelle/RPC live verifiziert.
+- Deployment mit `vercel --prod --yes --build-env GIATA_API_KEY=`; Build-Protokoll bestaetigt, dass der GIATA-Rebuild uebersprungen wurde. Bestehender Index unveraendert.
+- Achtung beim Deployment: Der Build kann den GIATA-Index erneuern; einen solchen Rebuild nur nach ausdruecklicher Freigabe starten.
+
+---
+
 ## ✅ Tamamlananlar
 
 ### Faz 1 – Temel Altyapı (Tamamlandı)
@@ -75,3 +88,58 @@ Ana karşılaştırma altyapısı çalışır durumda:
 - `multi_replace_string_in_file` başarısız sayısı: 1 → genelde son replacement (en uzun oldStrings) başarısız olur. Ayrı çağrıya böl.
 - Vercel deploy: `vercel --prod` (lokal CLI: `/opt/homebrew/bin/vercel`). Her deploy ~2 dakika sürer.
 - Git branch: `main`. Force push yasak. Her özellik doğrudan main'e commit edilir.
+
+---
+
+## Son Oturum Güncel Handoff (22.12.2026)
+
+### Tamamlanan temel SEO & AI Visibility işleri
+- Otel SSR aktif: `/hotel.html?id=<numeric>` istekleri `api/hotel-ssr.js` ve `hotel-template.html` üzerinden otel özel title, meta description, canonical, OG/Twitter alanları ve Hotel JSON-LD döndürüyor.
+- `vercel.json` içinde `/hotel.html` rewrite'i ve eski `/ueber-uns.html` redirect'i aktif.
+- Global light-theme, header hizalama, iç sayfa spacing ve koyu autocomplete/otel kartı kontrastları tamamlandı.
+- `/jb-score/` temel sayfası yayınlandı: 55 % tesis, 15 % ülke/güvenlik, 20 % deneyim, 10 % kategori ağırlıkları, eksik veri davranışı, kaynaklar ve FAQPage şeması.
+- `/ueber-jetztbuchbar/` platform tanıtım sayfası yayınlandı: Hotelvergleich, Destination Intelligence ve JB-Score ilişkisi; Organization/AboutPage/BreadcrumbList şemaları.
+- `llms.txt` içinde iki yeni temel kaynak listeleniyor.
+- Ana sitemap güncel: `https://www.jetztbuchbar.de/sitemap.xml`
+- Sayfa sitemapinde `/jb-score/`, `/ueber-jetztbuchbar/` ve güncel foundation URL'leri bulunuyor.
+- 2272 otelin sitemap `lastmod` değeri `2026-12-21` yapıldı.
+- Mobil kontrol: HB-Score ve Über JetztBuchbar sayfalarında shared header 64px, hero alanları relatif ve textler örtüşmüyor.
+
+### Mallorca görünürlük durumu
+- Kapsam mevcut: `/spanien/mallorca/`, `/spanien/hotels-mallorca/`, `/vergleiche/mallorca-vs-kreta/`, `/vergleiche/mallorca-vs-tuerkei/`.
+- GIATA indexinde yaklaşık 81 Mallorca/Palma/Alcúdia/Soller/Calvia benzeri otel eşleşmesi tespit edildi.
+- Mallorca destinasyon sayfasında Top 5 statik otel listesi, aile/lüks carousel'leri, bölge, klima, derin içerik ve FAQ mevcut.
+- `hotel auf mallorca`, `hotel in mallorca`, `hotels mallorca` niyetleri için ana eksik: `/spanien/hotels-mallorca/` daha güçlü bir otel karşılaştırma landing page'e dönüştürülmeli.
+- İkinci öncelik: Palma, Alcúdia, Paguera, Playa de Palma ve Cala Millor gibi bölge niyetlerini kontrollü biçimde eklemek.
+- Yeni sayfa üretmekten önce mevcut CTR ve iki otel sayfası arasındaki niyet ayrımı/net iç linkleme öncelikli.
+
+### Sonraki görevin temel kararı
+- **Devam noktası:** `/spanien/hotels-mallorca/` sayfasını ana “Mallorca Hotelvergleich” sayfası olarak güçlendirmek.
+- Eklenecekler: bölge bazlı otel seçim tablosu, transfer/konum farkları, aile-çift-lüks filtre metinleri, daha güçlü H1/meta description, FAQ ve `/spanien/mallorca/` ile otel detaylarına iç bağlantılar.
+- Sonra aynı şablonu diğer yoğun otel destinasyonlarına genişletmek.
+
+### Son doğrulanan commitler
+- `33ca974` – otel SSR cache header
+- `f6db0ca` – otel sayfasını SSR template'e yönlendirme
+- `0b969b2` – JB-Score ve Über JetztBuchbar foundation sayfaları
+- `1d49e65` – foundation sayfa hero/layout düzeltmesi
+
+### IndexNow durumu (22.12.2026)
+- Bing IndexNow API key `INDEXNOW_API_KEY` olarak Vercel Production environment’a eklendi.
+- `.env.local` içindeki key Git’e commitlenmez; public doğrulama dosyası root’taki `<KEY>.txt` olarak sunulur.
+- Public key dosyası: `https://www.jetztbuchbar.de/a414e21dcb1748fd8ba8818eb3aa7b21.txt`
+- Bildirim endpoint’i: `POST https://www.jetztbuchbar.de/api/indexnow`
+- Endpoint lokal ve canlı dry-run ile doğrulandı; 3 örnek URL kabul edildi.
+- Commit: `0b34fec` – Add IndexNow endpoint and key file
+- İlk gerçek URL bildirimi henüz yapılmadı; öncelik `/jb-score/`, `/ueber-jetztbuchbar/`, `/spanien/mallorca/` ve seçili otel URL’leri.
+
+### Rechtliche Informationen (22.12.2026)
+- Betreiberinformationen auf Kosko GmbH, Operngasse 34, 1040 Wien aktualisiert.
+- USt-IdNr. ATU65625834, Firmenbuchnummer FN344025w und Geschäftsführung Erdal Kasko eingetragen.
+- Neue Seiten: `/arb/`, `/einreisebestimmungen/`, `/cookie-richtlinie-eu/`.
+- Kontakt-, Impressum-, Datenschutz-, Footer- und JSON-LD-Nennungen auf die operative Adresse `sales@jetztbuchbar.de` und die neue Telefonnummer vereinheitlicht.
+- Datenschutzerklärung korrigiert: Google Analytics/Tag, Microsoft Clarity, eingebettete Karten und Partnerdienste sind transparent beschrieben.
+
+### Uyarılar
+- Diğer çalışma ağacındaki değişiklikler mevcut; yalnızca Mallorca, SEO und rechtliche Seiten oturumunda önce scope kontrollü commit/push uygulanmalı.
+- `api/giata-search-index.json` build ile değişebilir; yalnızca açık talep/gerekçe varsa rebuild yapılmalı.

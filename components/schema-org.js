@@ -66,8 +66,18 @@
       '@type': 'Organization',
       '@id': SITE_URL + '/#organization',
       name: 'JetztBuchbar.de',
+      legalName: 'Kosko GmbH',
       url: SITE_URL + '/',
       logo: SITE_URL + '/images/logo.png',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Operngasse 34',
+        postalCode: '1040',
+        addressLocality: 'Wien',
+        addressCountry: 'AT'
+      },
+      email: 'sales@jetztbuchbar.de',
+      telephone: '+43 699 1905 0017',
       sameAs: ['https://www.instagram.com/jbscore.jetztbuchbar/', 'https://www.linkedin.com/company/jetztbuchbar-de']
     };
   }

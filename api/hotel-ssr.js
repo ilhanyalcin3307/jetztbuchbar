@@ -274,6 +274,12 @@ module.exports = async function handler(req, res) {
     return;
   }
 
+  if (String(req.query?.slug || '').trim()) {
+    res.setHeader('Location', `${SITE_URL}/hotel.html?id=${encodeURIComponent(id)}`);
+    res.status(308).end();
+    return;
+  }
+
   let rawHotel = await fetchLiveHotel(id);
   const indexHotel = getIndexHotel(id);
   if (!rawHotel && !indexHotel) {

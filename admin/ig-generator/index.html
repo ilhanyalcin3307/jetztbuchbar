@@ -568,7 +568,6 @@
   if (sessionStorage.getItem('jb_admin_ok') === '1') {
     gate.style.display = 'none';
     main.style.display = 'block';
-    init();
   }
 
   function checkPw() {
@@ -641,6 +640,11 @@
     'Hamam','Tauchen','Golf','Yoga','Fitness-Studio','Familienfreundlich',
     'Meeresnähe','Zentrale Lage','Für Flitterwochen','Aquapark'
   ];
+  var MEAL_TAGS = ['All Inclusive Plus', 'All Inclusive', 'Vollpension', 'Halbpension'];
+
+  function isMealTag(tag) {
+    return MEAL_TAGS.indexOf(tag) !== -1;
+  }
 
   /* ═══════════════════════════════════════════════════════════════
      SEARCH
@@ -877,6 +881,13 @@
      TAGS
   ═══════════════════════════════════════════════════════════════ */
   function buildTagUI(suggested) {
+    var hasMeal = false;
+    suggested = suggested.filter(function (tag) {
+      if (!isMealTag(tag)) return true;
+      if (hasMeal) return false;
+      hasMeal = true;
+      return true;
+    });
     activeTags = suggested.slice(0, 3);
     // Put suggested first, rest after
     var rest = ALL_TAGS.filter(function (t) { return suggested.indexOf(t) === -1; });
@@ -895,6 +906,12 @@
           el.classList.remove('on');
           activeTags = activeTags.filter(function (t) { return t !== tag; });
         } else {
+          if (isMealTag(tag)) {
+            activeTags = activeTags.filter(function (t) { return !isMealTag(t); });
+            row.querySelectorAll('.tag.on').forEach(function (item) {
+              if (isMealTag(item.dataset.tag)) item.classList.remove('on');
+            });
+          }
           if (activeTags.length >= 3) return;
           el.classList.add('on');
           activeTags.push(tag);
@@ -1027,10 +1044,10 @@
       ctx.drawImage(currentImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
       // Gradient overlay
       var g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0,    'rgba(10,10,10,0.78)');
-      g.addColorStop(0.38, 'rgba(10,10,10,0.52)');
-      g.addColorStop(0.68, 'rgba(10,10,10,0.80)');
-      g.addColorStop(1,    'rgba(10,10,10,0.97)');
+      g.addColorStop(0,    'rgba(10,10,10,0.40)');
+      g.addColorStop(0.38, 'rgba(10,10,10,0.28)');
+      g.addColorStop(0.68, 'rgba(10,10,10,0.58)');
+      g.addColorStop(1,    'rgba(10,10,10,0.82)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       ctx.restore();
     } else {
@@ -1068,6 +1085,8 @@
 
     /* ── Score circle ── */
     var cx = W/2, cy = 330, r = 138;
+    ctx.fillStyle = 'rgba(8,18,15,0.68)';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
     ctx.shadowColor = sc; ctx.shadowBlur = 38;
     ctx.strokeStyle = sc; ctx.lineWidth = 11;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
@@ -1078,10 +1097,12 @@
     ctx.fillStyle = sc;
     ctx.textAlign = 'center';
     ctx.font = 'bold 132px "Arial Black",Arial';
-    ctx.fillText(String(score), cx, cy + 46);
-    ctx.fillStyle = 'rgba(255,255,255,0.38)';
+    ctx.fillText(String(score), cx, cy + 30);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 24px Arial';
+    ctx.fillText('von 100', cx, cy + 66);
     ctx.font = 'bold 17px Arial';
-    ctx.fillText('JB SCORE', cx, cy + 70);
+    ctx.fillText('JB SCORE', cx, cy + 91);
 
     /* ── Stars ── */
     ctx.fillStyle = '#f0c040';
@@ -1093,32 +1114,40 @@
     var nFont = 'bold 54px "Arial Black",Arial';
     ctx.font = nFont;
     if (ctx.measureText(name).width > 900) { nFont = 'bold 40px "Arial Black",Arial'; ctx.font = nFont; }
-    ctx.fillText(name, cx, 570);
+    ctx.fillText(name, cx, 570, 920);
 
     /* ── Location ── */
-    ctx.fillStyle = AC; ctx.font = '26px Arial'; ctx.fillText(loc, cx, 610);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Arial'; ctx.fillText(loc, cx, 610, 920);
 
     /* ── Tags ── */
     if (activeTags.length) {
-      ctx.font = 'bold 18px Arial';
-      var tagH = 34, tagPX = 16, gap = 9;
+      var tagFontSize = 24;
+      var tagH = 42, tagPX = 16, gap = 9;
+      ctx.font = 'bold ' + tagFontSize + 'px Arial';
       var totW = activeTags.reduce(function (s, t) { return s + ctx.measureText(t).width + tagPX*2; }, 0) + (activeTags.length-1)*gap;
+      while (totW > 940 && tagFontSize > 16) {
+        tagFontSize -= 1;
+        ctx.font = 'bold ' + tagFontSize + 'px Arial';
+        totW = activeTags.reduce(function (s, t) { return s + ctx.measureText(t).width + tagPX*2; }, 0) + (activeTags.length-1)*gap;
+      }
       var tx = cx - totW/2, ty = 648;
       activeTags.forEach(function (tag) {
         var tw = ctx.measureText(tag).width + tagPX*2;
-        ctx.fillStyle = hexToRgba(AC,0.14);
-        ctx.beginPath(); ctx.roundRect(tx, ty, tw, tagH, 17); ctx.fill();
+        ctx.fillStyle = 'rgba(8,18,15,0.8)';
+        ctx.beginPath(); ctx.roundRect(tx, ty, tw, tagH, 21); ctx.fill();
         ctx.strokeStyle = AC; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.roundRect(tx, ty, tw, tagH, 17); ctx.stroke();
-        ctx.fillStyle = AC; ctx.textAlign = 'center';
-        ctx.fillText(tag, tx + tw/2, ty + 22);
+        ctx.beginPath(); ctx.roundRect(tx, ty, tw, tagH, 21); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+        ctx.fillText(tag, tx + tw/2, ty + 29);
         tx += tw + gap;
       });
     }
 
     /* ── Comment ── */
+    var nextY = activeTags.length ? 706 : 630;
     if (comment) {
-      wrapFill('"' + comment + '"', cx, 710, 880, 30, 'italic 22px Arial', 'rgba(255,255,255,0.52)');
+      ctx.font = 'italic 22px Arial'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+      nextY = drawWrapped(ctx, '"' + comment + '"', cx, nextY + 24, 880, 30, 2) + 20;
     }
 
     /* ── Price / info row ── */
@@ -1128,7 +1157,7 @@
     if (flight && dep)   parts.push('✈️ ' + flight + 'h ab ' + dep);
     if (period)          parts.push('📅 ' + period);
 
-    var priceBoxY = 762, priceBoxH = 52;
+    var priceBoxY = nextY, priceBoxH = 52;
     if (parts.length) {
       ctx.font = '20px Arial'; ctx.textAlign = 'center';
       var sep = '  ·  ';
@@ -1155,25 +1184,21 @@
     }
 
     /* ── CTA ── */
-    var ctaY = priceBoxY + priceBoxH + 20;
-    var ctaW = 440, ctaH = 52, ctaX = cx - ctaW/2;
-    ctx.fillStyle = hexToRgba(AC,0.14);
+    var ctaY = parts.length ? priceBoxY + priceBoxH + 20 : nextY + 12;
+    var ctaW = 520, ctaH = 52, ctaX = cx - ctaW/2;
+    ctx.fillStyle = AC;
     ctx.beginPath(); ctx.roundRect(ctaX, ctaY, ctaW, ctaH, 26); ctx.fill();
     ctx.strokeStyle = AC; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect(ctaX, ctaY, ctaW, ctaH, 26); ctx.stroke();
-    ctx.fillStyle = AC; ctx.font = 'bold 21px Arial'; ctx.textAlign = 'center';
-    ctx.fillText(br.cta, cx, ctaY + 33);
+    ctx.fillStyle = '#06150f'; ctx.font = 'bold 24px Arial'; ctx.textAlign = 'center';
+    ctx.fillText(br.cta, cx, ctaY + 34, ctaW - 30);
 
     /* ── Footer ── */
-    var fy = H - 94;
+    var fy = H - 110;
     ctx.strokeStyle = hexToRgba(AC,0.22); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(72, fy); ctx.lineTo(W-72, fy); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.font = '17px Arial'; ctx.textAlign = 'center';
-    ctx.fillText(br.footer, cx, fy + 26);
-    var ct = city.replace(/[\s\-\.]/g, ''), cc = country.replace(/[\s\-\.]/g, '');
-    ctx.fillStyle = hexToRgba(AC,0.52); ctx.font = '14px Arial';
-    var htag = br.url.split('.')[0];
-    ctx.fillText('#JBScore #Hotelbewertung #Urlaub #Reise' + (ct ? ' #'+ct : '') + (cc ? ' #'+cc : '') + ' #' + htag, cx, fy + 48);
+    ctx.fillStyle = '#ffffff'; ctx.font = '26px Arial'; ctx.textAlign = 'center';
+    drawWrapped(ctx, br.footer, cx, fy + 32, W - 150, 30, 2);
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -1198,19 +1223,16 @@
     var br = getBranding(); var AC = br.accent;
     var sc = score >= 90 ? AC : score >= 75 ? '#4ec9b0' : score >= 60 ? '#f0c040' : '#e05050';
 
-    /* Background */
     if (currentImg) {
-      ctx2.save();
       var iw = currentImg.naturalWidth, ih = currentImg.naturalHeight;
       var sc2 = Math.max(WS / iw, HS / ih);
       ctx2.drawImage(currentImg, (WS - iw*sc2)/2, (HS - ih*sc2)/2, iw*sc2, ih*sc2);
       var g = ctx2.createLinearGradient(0, 0, 0, HS);
-      g.addColorStop(0,    'rgba(10,10,10,0.78)');
-      g.addColorStop(0.25, 'rgba(10,10,10,0.42)');
-      g.addColorStop(0.62, 'rgba(10,10,10,0.72)');
-      g.addColorStop(1,    'rgba(10,10,10,0.97)');
+      g.addColorStop(0, 'rgba(10,10,10,0.35)');
+      g.addColorStop(0.35, 'rgba(10,10,10,0.22)');
+      g.addColorStop(0.7, 'rgba(10,10,10,0.48)');
+      g.addColorStop(1, 'rgba(10,10,10,0.75)');
       ctx2.fillStyle = g; ctx2.fillRect(0, 0, WS, HS);
-      ctx2.restore();
     } else {
       ctx2.fillStyle = '#0a0a0a'; ctx2.fillRect(0, 0, WS, HS);
       var g2 = ctx2.createRadialGradient(WS/2, HS*0.28, 0, WS/2, HS*0.28, WS*0.7);
@@ -1219,135 +1241,113 @@
       ctx2.fillStyle = g2; ctx2.fillRect(0, 0, WS, HS);
     }
 
-    /* Border */
-    ctx2.strokeStyle = hexToRgba(AC,0.42); ctx2.lineWidth = 3;
-    ctx2.beginPath(); ctx2.roundRect(22, 22, WS-44, HS-44, 20); ctx2.stroke();
-
-    /* Header */
-    ctx2.fillStyle = 'rgba(8,8,8,0.80)';
-    ctx2.beginPath(); ctx2.roundRect(22, 22, WS-44, 88, [20,20,0,0]); ctx2.fill();
-    ctx2.strokeStyle = hexToRgba(AC,0.18); ctx2.lineWidth = 1;
-    ctx2.beginPath(); ctx2.moveTo(22, 110); ctx2.lineTo(WS-22, 110); ctx2.stroke();
-    ctx2.font = 'bold 34px "Arial Black",Arial';
+    ctx2.fillStyle = 'rgba(8,18,15,0.78)';
+    ctx2.beginPath(); ctx2.roundRect(60, 220, WS-120, 110, 28); ctx2.fill();
+    ctx2.font = 'bold 54px "Arial Black",Arial';
     var jw2 = ctx2.measureText(br.logo1).width;
     var bw2 = ctx2.measureText(br.logo2).width;
     var logoX2 = WS/2 - (jw2 + bw2)/2;
     ctx2.textAlign = 'left';
-    ctx2.fillStyle = AC; ctx2.fillText(br.logo1, logoX2, 78);
-    ctx2.fillStyle = '#ffffff'; ctx2.fillText(br.logo2, logoX2 + jw2, 78);
-    ctx2.fillStyle = 'rgba(255,255,255,0.32)';
-    ctx2.font = '14px Arial'; ctx2.textAlign = 'center';
-    ctx2.fillText(br.tagline, WS/2, 98);
+    ctx2.fillStyle = AC; ctx2.fillText(br.logo1, logoX2, 276);
+    ctx2.fillStyle = '#ffffff'; ctx2.fillText(br.logo2, logoX2 + jw2, 276);
+    ctx2.textAlign = 'center'; ctx2.fillStyle = '#ffffff'; ctx2.font = '26px Arial';
+    ctx2.fillText(br.tagline, WS/2, 312, WS-160);
 
-    /* Score circle */
-    var cxS = WS/2, cyS = 590, rS = 168;
-    ctx2.shadowColor = sc; ctx2.shadowBlur = 38;
-    ctx2.strokeStyle = sc; ctx2.lineWidth = 11;
+    var cxS = WS/2, cyS = 555, rS = 195;
+    ctx2.fillStyle = 'rgba(8,18,15,0.68)';
+    ctx2.beginPath(); ctx2.arc(cxS, cyS, rS, 0, Math.PI*2); ctx2.fill();
+    ctx2.strokeStyle = sc; ctx2.lineWidth = 12;
     ctx2.beginPath(); ctx2.arc(cxS, cyS, rS, 0, Math.PI*2); ctx2.stroke();
-    ctx2.shadowBlur = 0;
-    ctx2.strokeStyle = 'rgba(255,255,255,0.05)'; ctx2.lineWidth = 1;
-    ctx2.beginPath(); ctx2.arc(cxS, cyS, rS-11, 0, Math.PI*2); ctx2.stroke();
     ctx2.fillStyle = sc; ctx2.textAlign = 'center';
-    ctx2.font = 'bold 138px "Arial Black",Arial';
-    ctx2.fillText(String(score), cxS, cyS + 48);
-    ctx2.fillStyle = 'rgba(255,255,255,0.38)';
-    ctx2.font = 'bold 17px Arial'; ctx2.fillText('JB SCORE', cxS, cyS + 74);
+    ctx2.font = 'bold 190px "Arial Black",Arial';
+    ctx2.fillText(String(score), cxS, cyS + 42);
+    ctx2.fillStyle = '#ffffff'; ctx2.font = 'bold 38px Arial';
+    ctx2.fillText('von 100', cxS, cyS + 94);
+    ctx2.font = 'bold 28px Arial'; ctx2.fillText('JB SCORE', cxS, cyS + 137);
 
-    /* Stars */
-    ctx2.fillStyle = '#f0c040'; ctx2.font = '44px Arial';
-    ctx2.fillText('★'.repeat(stars) + '☆'.repeat(5-stars), cxS, 822);
+    ctx2.fillStyle = 'rgba(8,18,15,0.78)';
+    ctx2.beginPath(); ctx2.roundRect(60, 780, WS-120, 860, 32); ctx2.fill();
+    ctx2.save();
+    if (comment || price || nights || (flight && dep) || period) {
+      ctx2.translate(cxS, 780);
+      ctx2.scale(0.9, 0.9);
+      ctx2.translate(-cxS, -780);
+    }
+    ctx2.textAlign = 'center';
+    ctx2.fillStyle = '#f0c040'; ctx2.font = '80px Arial';
+    ctx2.fillText('★'.repeat(stars) + '☆'.repeat(5-stars), cxS, 875);
 
-    /* Hotel name */
     ctx2.fillStyle = '#ffffff';
-    var nf2 = 'bold 60px "Arial Black",Arial'; ctx2.font = nf2;
-    if (ctx2.measureText(name).width > 920) { nf2 = 'bold 44px "Arial Black",Arial'; ctx2.font = nf2; }
-    ctx2.fillText(name, cxS, 910);
+    var titleSize = 112, titleLines;
+    do {
+      ctx2.font = 'bold ' + titleSize + 'px "Arial Black",Arial';
+      titleLines = wrapLinesForWidth(ctx2, name, 860);
+      if (titleLines.length <= 2 || titleSize <= 40) break;
+      titleSize -= 2;
+    } while (true);
+    if (titleLines.length > 2) {
+      titleLines = [titleLines[0], clipText(ctx2, titleLines.slice(1).join(' '), 860)];
+    }
+    var contentY = 1015;
+    titleLines.forEach(function (line, index) {
+      if (index) contentY += titleSize * 1.1;
+      ctx2.fillText(line, cxS, contentY, 860);
+    });
+    ctx2.fillStyle = '#ffffff'; ctx2.font = 'bold 48px Arial';
+    contentY += 66;
+    ctx2.fillText(loc, cxS, contentY, 850);
 
-    /* Location */
-    ctx2.fillStyle = AC; ctx2.font = '28px Arial'; ctx2.fillText(loc, cxS, 962);
-
-    /* Tags */
     if (activeTags.length) {
-      ctx2.font = 'bold 20px Arial';
-      var th2 = 38, tp2 = 18, tg2 = 10;
-      var tw2tot = activeTags.reduce(function(s,t){ return s + ctx2.measureText(t).width + tp2*2; }, 0) + (activeTags.length-1)*tg2;
-      var ttx = cxS - tw2tot/2, tty = 1022;
-      activeTags.forEach(function(tag){
-        var tww = ctx2.measureText(tag).width + tp2*2;
-        ctx2.fillStyle = hexToRgba(AC,0.14);
-        ctx2.beginPath(); ctx2.roundRect(ttx, tty, tww, th2, 19); ctx2.fill();
-        ctx2.strokeStyle = AC; ctx2.lineWidth = 1;
-        ctx2.beginPath(); ctx2.roundRect(ttx, tty, tww, th2, 19); ctx2.stroke();
-        ctx2.fillStyle = AC; ctx2.textAlign = 'center';
-        ctx2.fillText(tag, ttx + tww/2, tty + 25);
-        ttx += tww + tg2;
+      ctx2.font = 'bold 40px Arial';
+      var rows = [[]], rowWidth = 0, tagGap = 12, tagPad = 24;
+      activeTags.forEach(function (tag) {
+        var width = Math.min(850, ctx2.measureText(tag).width + tagPad * 2);
+        if (rowWidth && rowWidth + tagGap + width > 860) {
+          rows.push([]); rowWidth = 0;
+        }
+        rows[rows.length - 1].push({ text: tag, width: width });
+        rowWidth += (rowWidth ? tagGap : 0) + width;
+      });
+      contentY += 30;
+      rows.forEach(function (row) {
+        var total = row.reduce(function (sum, tag) { return sum + tag.width; }, 0) + (row.length - 1) * tagGap;
+        var x = cxS - total / 2;
+        row.forEach(function (tag) {
+          ctx2.fillStyle = 'rgba(0,0,0,0.4)';
+          ctx2.beginPath(); ctx2.roundRect(x, contentY, tag.width, 62, 31); ctx2.fill();
+          ctx2.strokeStyle = AC; ctx2.lineWidth = 2;
+          ctx2.beginPath(); ctx2.roundRect(x, contentY, tag.width, 62, 31); ctx2.stroke();
+          ctx2.fillStyle = '#ffffff'; ctx2.fillText(tag.text, x + tag.width / 2, contentY + 43, tag.width - 30);
+          x += tag.width + tagGap;
+        });
+        contentY += 76;
       });
     }
 
-    /* Comment */
     if (comment) {
-      var cmt = '"' + comment + '"';
-      ctx2.font = 'italic 24px Arial'; ctx2.fillStyle = 'rgba(255,255,255,0.52)'; ctx2.textAlign = 'center';
-      var cwords = cmt.split(' '), cline = '', curY = 1108;
-      for (var ci = 0; ci < cwords.length; ci++) {
-        var ctest = cline ? cline + ' ' + cwords[ci] : cwords[ci];
-        if (ctx2.measureText(ctest).width > 920 && cline) {
-          ctx2.fillText(cline, cxS, curY); cline = cwords[ci]; curY += 32;
-        } else { cline = ctest; }
-      }
-      ctx2.fillText(cline, cxS, curY);
+      ctx2.font = 'italic 42px Arial'; ctx2.fillStyle = '#ffffff';
+      contentY = drawWrapped(ctx2, '"' + comment + '"', cxS, contentY + 50, 850, 50, 2) + 10;
     }
 
-    /* Price row */
     var pts2 = [];
     if (price)          pts2.push('💰 Ab ' + price + ' €');
     if (nights)         pts2.push('🌙 ' + nights + ' Nächte');
     if (flight && dep)  pts2.push('✈️ ' + flight + 'h ab ' + dep);
     if (period)         pts2.push('📅 ' + period);
-    var pboxY2 = 1200, pboxH2 = 56;
     if (pts2.length) {
-      ctx2.font = '22px Arial'; ctx2.textAlign = 'center';
-      var sep2 = '  ·  ', maxW2 = WS - 188;
-      var r1s = '', r2s = '';
-      if (pts2.length > 2 && ctx2.measureText(pts2.join(sep2)).width > maxW2) {
-        var mid2 = Math.ceil(pts2.length / 2);
-        r1s = pts2.slice(0, mid2).join(sep2);
-        r2s = pts2.slice(mid2).join(sep2);
-        pboxH2 = 82;
-      } else {
-        r1s = pts2.join(sep2);
-      }
-      ctx2.fillStyle = 'rgba(255,255,255,0.07)';
-      ctx2.beginPath(); ctx2.roundRect(74, pboxY2, WS-148, pboxH2, 12); ctx2.fill();
-      ctx2.fillStyle = 'rgba(255,255,255,0.72)';
-      if (r2s) {
-        ctx2.fillText(r1s, cxS, pboxY2 + 32);
-        ctx2.fillText(r2s, cxS, pboxY2 + 64);
-      } else {
-        ctx2.fillText(r1s, cxS, pboxY2 + 36);
-      }
+      ctx2.font = '40px Arial'; ctx2.fillStyle = '#ffffff';
+      contentY = drawWrapped(ctx2, pts2.join('  ·  '), cxS, contentY + 50, 850, 50, 2) + 10;
     }
 
-    /* CTA */
-    var ctaY2 = pboxY2 + pboxH2 + 28;
-    var ctaW2 = 500, ctaH2 = 64, ctaX2 = cxS - ctaW2/2;
-    ctx2.fillStyle = hexToRgba(AC,0.14);
-    ctx2.beginPath(); ctx2.roundRect(ctaX2, ctaY2, ctaW2, ctaH2, 32); ctx2.fill();
-    ctx2.strokeStyle = AC; ctx2.lineWidth = 2;
-    ctx2.beginPath(); ctx2.roundRect(ctaX2, ctaY2, ctaW2, ctaH2, 32); ctx2.stroke();
-    ctx2.fillStyle = AC; ctx2.font = 'bold 24px Arial'; ctx2.textAlign = 'center';
-    ctx2.fillText(br.cta, cxS, ctaY2 + 41);
+    var ctaY2 = contentY + 28;
+    ctx2.fillStyle = AC;
+    ctx2.beginPath(); ctx2.roundRect(120, ctaY2, 840, 88, 44); ctx2.fill();
+    ctx2.fillStyle = '#06150f'; ctx2.font = 'bold 46px Arial';
+    ctx2.fillText(br.cta, cxS, ctaY2 + 58, 790);
+    ctx2.restore();
 
-    /* Footer */
-    var fyS = HS - 112;
-    ctx2.strokeStyle = hexToRgba(AC,0.22); ctx2.lineWidth = 1;
-    ctx2.beginPath(); ctx2.moveTo(72, fyS); ctx2.lineTo(WS-72, fyS); ctx2.stroke();
-    ctx2.fillStyle = 'rgba(255,255,255,0.32)'; ctx2.font = '18px Arial'; ctx2.textAlign = 'center';
-    ctx2.fillText(br.footer, cxS, fyS + 32);
-    var ct2 = city.replace(/[\s\-\.]/g,''), cc2 = country.replace(/[\s\-\.]/g,'');
-    ctx2.fillStyle = hexToRgba(AC,0.52); ctx2.font = '15px Arial';
-    var htag2 = br.url.split('.')[0];
-    ctx2.fillText('#JBScore #Hotelbewertung #Urlaub #Reise' + (ct2?' #'+ct2:'') + (cc2?' #'+cc2:'') + ' #' + htag2, cxS, fyS + 56);
+    ctx2.fillStyle = '#ffffff'; ctx2.font = 'bold 38px Arial'; ctx2.textAlign = 'center';
+    drawWrapped(ctx2, br.footer, cxS, 1675, 920, 44, 2);
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -1717,8 +1717,9 @@
     var descText = '';
     if (currentHotel && currentHotel.description && currentHotel.description.length) {
       // Längsten/ersten sinnvollen Abschnitt nehmen
-      var best = currentHotel.description.find(function(s){ return s.text && s.text.length > 80; })
-                 || currentHotel.description[0];
+      var mealMention = /\b(?:all[\s-]*inclusive|vollpension|halbpension|frühstück|fruehstueck)\b/i;
+      var best = currentHotel.description.find(function(s){ return s.text && s.text.length > 80 && !mealMention.test(s.text); })
+                 || currentHotel.description.find(function(s){ return s.text && !mealMention.test(s.text); });
       if (best && best.text) {
         var raw = best.text.replace(/\s+/g, ' ').trim();
         descText = raw.length > 280 ? raw.slice(0, raw.lastIndexOf(' ', 280)) + '…' : raw;
@@ -1726,8 +1727,8 @@
     }
 
     /* ── Highlights aus Facilities ── */
+    var selectedMeal = activeTags.find(isMealTag);
     var facilityMap = [
-      ['concept',    function(v){ return v ? '🍹 ' + v : ''; }],
       ['beach',      function(v){ return v ? '🏖 Strandlage' : ''; }],
       ['pool',       function(v){ return v ? '🏊 Pool' : ''; }],
       ['aquapark',   function(v){ return v ? '🌊 Aquapark' : ''; }],
@@ -1741,6 +1742,7 @@
     var facHighlights = [];
     if (currentHotel && currentHotel.facilities) {
       var fac = currentHotel.facilities;
+      if (!selectedMeal && fac.concept) facHighlights.push('🍹 ' + fac.concept);
       facilityMap.forEach(function(pair) {
         var val = fac[pair[0]];
         if (val) { var s = pair[1](val); if (s) facHighlights.push(s); }
@@ -2766,9 +2768,7 @@
     buildCompareCaption();
   }
 
-  if (sessionStorage.getItem('jb_admin_ok') !== '1') {
-    // Henüz login olmadı — draw başlatılmayacak
-  }
+  if (sessionStorage.getItem('jb_admin_ok') === '1') init();
 
 })();
 </script>
